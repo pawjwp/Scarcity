@@ -12,4 +12,5 @@ public final class Mods {
     public static final boolean THIRST = ModList.get().isLoaded("thirst");
     public static final boolean CURIOS = ModList.get().isLoaded("curios");
     public static final boolean COLD_SWEAT = ModList.get().isLoaded("cold_sweat");
+    public static final boolean AD_ASTRA = ModList.get().isLoaded("ad_astra");
 }
