@@ -327,6 +327,16 @@ public class ScarcityCraftingRecipes {
                 .addInput(ModItems.GAS_TANK.get())
                 .setMaxLevel(1), "life_support", adAstra, spaceSuitModifiers);
 
+        // Adds temperature regulation providing Ad Astra cold damage protection and Cold Sweat insulation
+        tinkersModifier(consumer, ModifierRecipeBuilder.modifier(SpaceSuitModifiers.THERMAL_REGULATION)
+                .setTools(TinkerTags.Items.WORN_ARMOR)
+                .addInput(ScarcityItems.INSULATED_HYDRAULIC_FABRIC.get())
+                .addInput(ModItemTags.STEEL_RODS)
+                .addInput(ModItems.FAN.get())
+                .addInput(ModItemTags.STEEL_RODS)
+                .addInput(ScarcityItems.INSULATED_HYDRAULIC_FABRIC.get())
+                .setMaxLevel(1), "thermal_regulation", adAstra, spaceSuitModifiers);
+
         // Adds Cold Sweat heat/cold insulation to armor
         tinkersModifier(consumer, ModifierRecipeBuilder.modifier(TinkersCompat.INSULATED)
                 .setTools(TinkerTags.Items.WORN_ARMOR)

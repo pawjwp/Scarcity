@@ -5,6 +5,7 @@ import com.momosoftworks.coldsweat.api.insulation.Insulation;
 import com.momosoftworks.coldsweat.api.insulation.StaticInsulation;
 import com.momosoftworks.coldsweat.data.ModRegistries;
 import com.momosoftworks.coldsweat.data.codec.configuration.InsulatorData;
+import com.momosoftworks.coldsweat.data.codec.requirement.EntityRequirement;
 import com.momosoftworks.coldsweat.data.codec.requirement.ItemRequirement;
 import com.momosoftworks.coldsweat.data.codec.requirement.NbtRequirement;
 import com.momosoftworks.coldsweat.data.codec.util.AttributeModifierMap;
@@ -16,8 +17,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 import net.pawjwp.scarcity.compat.Mods;
+import net.pawjwp.scarcity.compat.adastra.SpaceSuitModifiers;
 import net.pawjwp.scarcity.compat.curios.InsulationItems;
 import net.pawjwp.scarcity.compat.tinkers.TinkersCompat;
 import net.pawjwp.scarcity.config.ScarcityConfig;
@@ -25,6 +28,7 @@ import net.pawjwp.scarcity.config.ScarcityConfig;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 
 // Apply Cold Sweat stats to items
 public final class ColdSweatCompat {
@@ -52,25 +56,39 @@ public final class ColdSweatCompat {
 
         // Add insulation to Tinkers' armor with the Insulated modifier and part of the worn armor tag
         if (Mods.TINKERS && ScarcityConfig.enableInsulatedModifier) {
-            TagKey<Item> tinkersArmor = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("tconstruct", "modifiable/armor/worn"));
-            addInsulator(event, new ItemRequirement(new NegatableList<>(List.of(Either.left(tinkersArmor))), IntegerBounds.NONE, IntegerBounds.NONE,
-                    new NegatableList<>(), Optional.empty(), new NbtRequirement(), Optional.of(TinkersCompat::isInsulated)),
-                    Insulation.Slot.ARMOR, ScarcityConfig.insulatedCold, ScarcityConfig.insulatedHeat);
+            addInsulator(event, tinkersArmor(TinkersCompat::isInsulated), Insulation.Slot.ARMOR, new NegatableList<>(), Optional.empty(),
+                    ScarcityConfig.insulatedCold, ScarcityConfig.insulatedHeat);
+
+            // Even more insulation with the thermal regulation modifier but requires it on all pieces of armor
+            if (Mods.AD_ASTRA && ScarcityConfig.enableSpaceSuitModifiers) {
+                addInsulator(event, tinkersArmor(SpaceSuitModifiers::hasThermalRegulation), Insulation.Slot.ARMOR,
+                        new NegatableList<>(new EntityRequirement(SpaceSuitModifiers::hasFullSet)),
+                        Optional.of(new InsulatorData.HintText(Optional.of("tooltip.hint.astra_space_suit"), Optional.empty())),
+                        ScarcityConfig.thermalRegulationCold, ScarcityConfig.thermalRegulationHeat);
+            }
         }
     }
 
+    // Tinkers' armor that has the space suit modifiers
+    private static ItemRequirement tinkersArmor(Predicate<ItemStack> check) {
+        TagKey<Item> wornArmor = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("tconstruct", "modifiable/armor/worn"));
+        return new ItemRequirement(new NegatableList<>(List.of(Either.left(wornArmor))), IntegerBounds.NONE, IntegerBounds.NONE,
+                new NegatableList<>(), Optional.empty(), new NbtRequirement(), Optional.of(check));
+    }
+
     private static void addInsulator(LoadRegistriesEvent.Pre event, Item item, Insulation.Slot slot, double cold, double heat) {
-        addInsulator(event, new ItemRequirement(List.of(item), null), slot, cold, heat);
+        addInsulator(event, new ItemRequirement(List.of(item), null), slot, new NegatableList<>(), Optional.empty(), cold, heat);
     }
 
     // Adds insulation to an equipped item, based on Cold Sweat's KubeJS addInsulator
-    private static void addInsulator(LoadRegistriesEvent.Pre event, ItemRequirement item, Insulation.Slot slot, double cold, double heat) {
+    private static void addInsulator(LoadRegistriesEvent.Pre event, ItemRequirement item, Insulation.Slot slot,
+                                     NegatableList<EntityRequirement> entity, Optional<InsulatorData.HintText> hint, double cold, double heat) {
         if (cold == 0 && heat == 0) {
             return;
         }
         event.addRegistryEntry(ModRegistries.INSULATOR_DATA, new InsulatorData(
                 new NegatableList<>(item), slot,
-                List.of(new StaticInsulation(cold, heat)), new NegatableList<>(), new AttributeModifierMap(),
-                new HashMap<>(), ValueGetter.constant(true), ValueGetter.constant(false), Optional.empty()));
+                List.of(new StaticInsulation(cold, heat)), entity, new AttributeModifierMap(),
+                new HashMap<>(), ValueGetter.constant(true), ValueGetter.constant(false), hint));
     }
 }

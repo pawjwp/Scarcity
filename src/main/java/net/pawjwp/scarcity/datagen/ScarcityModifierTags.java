@@ -18,7 +18,12 @@ public class ScarcityModifierTags extends AbstractModifierTagProvider {
     @Override
     protected void addTags() {
         tag(TinkerTags.Modifiers.HARVEST_UPGRADES).add(TinkersCompat.HEAVY_HAMMERING);
-        tag(TinkerTags.Modifiers.GENERAL_SLOTLESS).add(SpaceSuitModifiers.SEALED, SpaceSuitModifiers.LIFE_SUPPORT, TinkersCompat.INSULATED);
+        tag(TinkerTags.Modifiers.GENERAL_SLOTLESS).add(
+            SpaceSuitModifiers.SEALED,
+            SpaceSuitModifiers.LIFE_SUPPORT,
+            TinkersCompat.INSULATED,
+            SpaceSuitModifiers.THERMAL_REGULATION
+        );
     }
 
     @Override

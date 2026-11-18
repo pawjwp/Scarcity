@@ -82,6 +82,8 @@ public class ScarcityConfig {
     public static boolean enableInsulatedModifier;
     public static boolean enableSpaceSuitModifiers;
     public static int lifeSupportOxygenInterval = 12; // load the default to avoid dividing by 0 before the config loads
+    public static double thermalRegulationCold;
+    public static double thermalRegulationHeat;
     public static boolean enableExDeorumToolOverrides;
     public static boolean enableMachineSieve;
     public static int machineSieveEnergyPerTick;
@@ -216,6 +218,8 @@ public class ScarcityConfig {
         enableInsulatedModifier = COMMON.enableInsulatedModifier.get();
         enableSpaceSuitModifiers = COMMON.enableSpaceSuitModifiers.get();
         lifeSupportOxygenInterval = COMMON.lifeSupportOxygenInterval.get();
+        thermalRegulationCold = COMMON.thermalRegulationCold.get();
+        thermalRegulationHeat = COMMON.thermalRegulationHeat.get();
         enableExDeorumToolOverrides = COMMON.enableExDeorumToolOverrides.get();
         enableMachineSieve = COMMON.enableMachineSieve.get();
         machineSieveEnergyPerTick = COMMON.machineSieveEnergyPerTick.get();
@@ -333,6 +337,8 @@ public class ScarcityConfig {
         public final ForgeConfigSpec.BooleanValue enableInsulatedModifier;
         public final ForgeConfigSpec.BooleanValue enableSpaceSuitModifiers;
         public final ForgeConfigSpec.IntValue lifeSupportOxygenInterval;
+        public final ForgeConfigSpec.DoubleValue thermalRegulationCold;
+        public final ForgeConfigSpec.DoubleValue thermalRegulationHeat;
         public final ForgeConfigSpec.BooleanValue enableExDeorumToolOverrides;
         public final ForgeConfigSpec.BooleanValue enableMachineSieve;
         public final ForgeConfigSpec.IntValue machineSieveEnergyPerTick;
@@ -641,6 +647,16 @@ public class ScarcityConfig {
                     .comment("How often the Life Support modifier consumes 1 mB of oxygen from its tank, in ticks.")
                     .comment("Defaults to 12, which makes 1000 mB of oxygen last 10 minutes.")
                     .defineInRange("oxygen_use_interval", 12, 1, 1200);
+
+            thermalRegulationCold = builder
+                    .comment("Additional cold insulation from each Tinkers armor piece with the Thermal Regulation modifier while the full suit is sealed.")
+                    .comment("Requires Cold Sweat and enable_insulated_modifier.")
+                    .defineInRange("thermal_regulation_cold_insulation", 7.5, 0.0, 1000.0);
+
+            thermalRegulationHeat = builder
+                    .comment("Additional heat insulation from each Tinkers armor piece with the Thermal Regulation modifier while the full suit is sealed.")
+                    .comment("Requires Cold Sweat and enable_insulated_modifier.")
+                    .defineInRange("thermal_regulation_heat_insulation", 7.5, 0.0, 1000.0);
 
             builder.pop(); // space_suit
 

@@ -6,7 +6,9 @@ import net.minecraftforge.fluids.FluidType;
 import net.pawjwp.scarcity.compat.adastra.LifeSupportModule;
 import net.pawjwp.scarcity.compat.adastra.SpaceSuitModifiers;
 import net.pawjwp.scarcity.compat.tinkers.TinkersCompat;
+import net.pawjwp.scarcity.config.ScarcityConfigCondition;
 import slimeknights.tconstruct.library.data.tinkering.AbstractModifierProvider;
+import slimeknights.tconstruct.library.modifiers.modules.ConditionalModifierModule;
 import slimeknights.tconstruct.library.modifiers.modules.build.ModifierRequirementsModule;
 import slimeknights.tconstruct.library.modifiers.modules.build.StatBoostModule;
 import slimeknights.tconstruct.library.modifiers.util.ModifierLevelDisplay;
@@ -32,6 +34,15 @@ public class ScarcityModifiers extends AbstractModifierProvider {
                 .addModules(StatBoostModule.add(ToolTankHelper.CAPACITY_STAT).flat(FluidType.BUCKET_VOLUME), ToolTankHelper.TANK_HANDLER, LifeSupportModule.INSTANCE);
         // Cold Sweat mod insulation modifier
         buildModifier(TinkersCompat.INSULATED, new ModLoadedCondition("cold_sweat")).levelDisplay(ModifierLevelDisplay.NO_LEVELS);
+        // Ad Astra cold damage protection and Cold Sweat insulation
+        buildModifier(SpaceSuitModifiers.THERMAL_REGULATION, adAstra)
+                .levelDisplay(ModifierLevelDisplay.NO_LEVELS)
+                .addModule(new ConditionalModifierModule(
+                        ModifierRequirementsModule.builder().requireModifier(SpaceSuitModifiers.SEALED, 1).requireModifier(TinkersCompat.INSULATED, 1)
+                                .modifierKey(SpaceSuitModifiers.THERMAL_REGULATION).build(),
+                        ModifierRequirementsModule.builder().requireModifier(SpaceSuitModifiers.SEALED, 1)
+                                .modifierKey(SpaceSuitModifiers.THERMAL_REGULATION).build(),
+                        new ModLoadedCondition("cold_sweat"), new ScarcityConfigCondition(ScarcityConfigCondition.INSULATED_MODIFIER)));
     }
 
     @Override
