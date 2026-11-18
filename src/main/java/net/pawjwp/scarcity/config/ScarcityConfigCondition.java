@@ -11,6 +11,7 @@ public record ScarcityConfigCondition(String flag) implements ICondition {
     private static final ResourceLocation NAME = ResourceLocation.fromNamespaceAndPath(Scarcity.MOD_ID, "config");
 
     public static final String TINKERS_TOOLS = "enable_tinkers_tools";
+    public static final String INSULATED_MODIFIER = "enable_insulated_modifier";
     public static final String SPACE_SUIT_MODIFIERS = "enable_space_suit_modifiers";
     public static final String MACHINE_SIEVE = "enable_machine_sieve";
     public static final String EX_DEORUM_TOOL_OVERRIDES = "enable_exdeorum_tool_overrides";
@@ -24,6 +25,7 @@ public record ScarcityConfigCondition(String flag) implements ICondition {
     public boolean test(IContext context) {
         return switch (this.flag) {
             case TINKERS_TOOLS -> ScarcityConfig.enableTinkersTools;
+            case INSULATED_MODIFIER -> ScarcityConfig.enableInsulatedModifier;
             case SPACE_SUIT_MODIFIERS -> ScarcityConfig.enableSpaceSuitModifiers;
             case MACHINE_SIEVE -> ScarcityConfig.enableMachineSieve;
             case EX_DEORUM_TOOL_OVERRIDES -> ScarcityConfig.enableExDeorumToolOverrides;

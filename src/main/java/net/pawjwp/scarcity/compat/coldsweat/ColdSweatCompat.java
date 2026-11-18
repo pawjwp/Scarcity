@@ -51,7 +51,7 @@ public final class ColdSweatCompat {
         addInsulator(event, InsulatingArmor.SNOW_BOOTS.get(), Insulation.Slot.ARMOR, ScarcityConfig.snowBootsCold, ScarcityConfig.snowBootsHeat);
 
         // Add insulation to Tinkers' armor with the Insulated modifier and part of the worn armor tag
-        if (Mods.TINKERS && ScarcityConfig.enableSpaceSuitModifiers) {
+        if (Mods.TINKERS && ScarcityConfig.enableInsulatedModifier) {
             TagKey<Item> tinkersArmor = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("tconstruct", "modifiable/armor/worn"));
             addInsulator(event, new ItemRequirement(new NegatableList<>(List.of(Either.left(tinkersArmor))), IntegerBounds.NONE, IntegerBounds.NONE,
                     new NegatableList<>(), Optional.empty(), new NbtRequirement(), Optional.of(TinkersCompat::isInsulated)),

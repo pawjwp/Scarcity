@@ -79,10 +79,9 @@ public class ScarcityConfig {
 
     // ex deorum compat features
     public static boolean enableTinkersTools;
+    public static boolean enableInsulatedModifier;
     public static boolean enableSpaceSuitModifiers;
     public static int lifeSupportOxygenInterval = 12; // load the default to avoid dividing by 0 before the config loads
-    public static double insulatedCold;
-    public static double insulatedHeat;
     public static boolean enableExDeorumToolOverrides;
     public static boolean enableMachineSieve;
     public static int machineSieveEnergyPerTick;
@@ -116,6 +115,8 @@ public class ScarcityConfig {
     public static double leatherInsulationHeat;
     public static double woolInsulationCold;
     public static double woolInsulationHeat;
+    public static double insulatedCold;
+    public static double insulatedHeat;
 
     // desert armor
     public static double desertCapCold;
@@ -212,10 +213,9 @@ public class ScarcityConfig {
 
         // ex deorum compat features
         enableTinkersTools = COMMON.enableTinkersTools.get();
+        enableInsulatedModifier = COMMON.enableInsulatedModifier.get();
         enableSpaceSuitModifiers = COMMON.enableSpaceSuitModifiers.get();
         lifeSupportOxygenInterval = COMMON.lifeSupportOxygenInterval.get();
-        insulatedCold = COMMON.insulatedCold.get();
-        insulatedHeat = COMMON.insulatedHeat.get();
         enableExDeorumToolOverrides = COMMON.enableExDeorumToolOverrides.get();
         enableMachineSieve = COMMON.enableMachineSieve.get();
         machineSieveEnergyPerTick = COMMON.machineSieveEnergyPerTick.get();
@@ -248,6 +248,8 @@ public class ScarcityConfig {
         leatherInsulationHeat = COMMON.leatherInsulationHeat.get();
         woolInsulationCold = COMMON.woolInsulationCold.get();
         woolInsulationHeat = COMMON.woolInsulationHeat.get();
+        insulatedCold = COMMON.insulatedCold.get();
+        insulatedHeat = COMMON.insulatedHeat.get();
 
         // desert armor
         desertCapCold = COMMON.desertCapCold.get();
@@ -328,10 +330,9 @@ public class ScarcityConfig {
 
         // ex deorum compat features
         public final ForgeConfigSpec.BooleanValue enableTinkersTools;
+        public final ForgeConfigSpec.BooleanValue enableInsulatedModifier;
         public final ForgeConfigSpec.BooleanValue enableSpaceSuitModifiers;
         public final ForgeConfigSpec.IntValue lifeSupportOxygenInterval;
-        public final ForgeConfigSpec.DoubleValue insulatedCold;
-        public final ForgeConfigSpec.DoubleValue insulatedHeat;
         public final ForgeConfigSpec.BooleanValue enableExDeorumToolOverrides;
         public final ForgeConfigSpec.BooleanValue enableMachineSieve;
         public final ForgeConfigSpec.IntValue machineSieveEnergyPerTick;
@@ -364,6 +365,8 @@ public class ScarcityConfig {
         public final ForgeConfigSpec.DoubleValue leatherInsulationHeat;
         public final ForgeConfigSpec.DoubleValue woolInsulationCold;
         public final ForgeConfigSpec.DoubleValue woolInsulationHeat;
+        public final ForgeConfigSpec.DoubleValue insulatedCold;
+        public final ForgeConfigSpec.DoubleValue insulatedHeat;
 
         // desert armor
         public final ForgeConfigSpec.DoubleValue desertCapCold;
@@ -621,6 +624,12 @@ public class ScarcityConfig {
                     .comment("Requires Tinkers Construct and Ex Deorum.")
                     .define("enable_tinkers_tools", true);
 
+            enableInsulatedModifier = builder
+                    .comment("Enable the Tinkers Construct Insulated modifier, which gives armor Cold Sweat insulation.")
+                    .comment("Also enables the Cold Sweat insulation from the space suit modifiers.")
+                    .comment("Requires Tinkers Construct and Cold Sweat.")
+                    .define("enable_insulated_modifier", true);
+
             enableSpaceSuitModifiers = builder
                     .comment("Enable the Tinkers Construct armor modifiers that replicate features of Ad Astra space suits.")
                     .comment("Requires Tinkers Construct and Ad Astra.")
@@ -632,14 +641,6 @@ public class ScarcityConfig {
                     .comment("How often the Life Support modifier consumes 1 mB of oxygen from its tank, in ticks.")
                     .comment("Defaults to 12, which makes 1000 mB of oxygen last 10 minutes.")
                     .defineInRange("oxygen_use_interval", 12, 1, 1200);
-
-            insulatedCold = builder
-                    .comment("Cold insulation from each armor piece with the Insulated modifier.")
-                    .defineInRange("insulated_cold_insulation", 2.5, 0.0, 1000.0);
-
-            insulatedHeat = builder
-                    .comment("Heat insulation from each armor piece with the Insulated modifier.")
-                    .defineInRange("insulated_heat_insulation", 2.5, 0.0, 1000.0);
 
             builder.pop(); // space_suit
 
@@ -762,6 +763,14 @@ public class ScarcityConfig {
             woolInsulationHeat = builder
                     .comment("Heat insulation from wearing Wool Insulation.")
                     .defineInRange("wool_heat_insulation", 0.0, 0.0, 1000.0);
+
+            insulatedCold = builder
+                    .comment("Cold insulation from each Tinkers armor piece with the Insulated modifier.")
+                    .defineInRange("modifier_cold_insulation", 2.5, 0.0, 1000.0);
+
+            insulatedHeat = builder
+                    .comment("Heat insulation from each Tinkers armor piece with the Insulated modifier.")
+                    .defineInRange("modifier_heat_insulation", 2.5, 0.0, 1000.0);
 
             builder.pop(); // insulation
 
