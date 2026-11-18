@@ -25,6 +25,8 @@ import java.util.function.Consumer;
 public final class TinkersCompat {
     // Modifier that makes a crushing hamemr behave like a compressed hammer
     public static final ModifierId HEAVY_HAMMERING = new ModifierId(Scarcity.MOD_ID, "heavy_hammering");
+    // Modifier that makes armor provide Cold Sweat insulation
+    public static final ModifierId INSULATED = new ModifierId(Scarcity.MOD_ID, "insulated");
 
     public static final ToolDefinition CROOK_DEFINITION = ToolDefinition.create(ResourceLocation.fromNamespaceAndPath(Scarcity.MOD_ID, "crook"));
     public static final ToolDefinition CRUSHING_HAMMER_DEFINITION = ToolDefinition.create(ResourceLocation.fromNamespaceAndPath(Scarcity.MOD_ID, "crushing_hammer"));
@@ -56,6 +58,10 @@ public final class TinkersCompat {
 
     public static boolean hasHeavyHammering(ItemStack stack) {
         return ModifierUtil.getModifierLevel(stack, HEAVY_HAMMERING) > 0;
+    }
+
+    public static boolean isInsulated(ItemStack stack) {
+        return ModifierUtil.getModifierLevel(stack, INSULATED) > 0 && !ToolDamageUtil.isBroken(stack);
     }
 
     public static boolean isTinkersTool(ItemStack stack) {

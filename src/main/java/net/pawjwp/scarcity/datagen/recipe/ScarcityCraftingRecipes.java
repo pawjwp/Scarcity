@@ -313,7 +313,7 @@ public class ScarcityCraftingRecipes {
                 .addInput(Tags.Items.GLASS_COLORLESS)
                 .addInput(ScarcityItems.INSULATED_HYDRAULIC_FABRIC.get())
                 .addInput(ModItemTags.STEEL_PLATES)
-                .setMaxLevel(1), "sealed");
+                .setMaxLevel(1), "sealed", "ad_astra");
 
         // Adds life support to a chestplate, allowing the wearer to breathe without air
         spaceSuitModifier(consumer, ModifierRecipeBuilder.modifier(SpaceSuitModifiers.LIFE_SUPPORT)
@@ -321,16 +321,25 @@ public class ScarcityCraftingRecipes {
                 .addInput(ModItems.GAS_TANK.get())
                 .addInput(ModItems.OXYGEN_GEAR.get())
                 .addInput(ModItems.GAS_TANK.get())
-                .setMaxLevel(1), "life_support");
+                .setMaxLevel(1), "life_support", "ad_astra");
+
+        // Adds Cold Sweat heat/cold insulation to armor
+        spaceSuitModifier(consumer, ModifierRecipeBuilder.modifier(TinkersCompat.INSULATED)
+                .setTools(TinkerTags.Items.WORN_ARMOR)
+                .addInput(ItemTags.WOOL)
+                .addInput(ScarcityItems.INSULATED_HYDRAULIC_FABRIC.get())
+                .addInput(ItemTags.WOOL)
+                .setMaxLevel(1), "insulated", "cold_sweat");
     }
 
-    // A space suit modifier recipe, loads only when Tinkers' and Ad Astra are present and the config option are enabled
-    private static void spaceSuitModifier(Consumer<FinishedRecipe> consumer, ModifierRecipeBuilder builder, String name) {
-        ConditionalRecipe.builder()
+    // A modifier recipe that only loads when Tinkers' and the listed mods are present and the config option is enabled
+    private static void spaceSuitModifier(Consumer<FinishedRecipe> consumer, ModifierRecipeBuilder builder, String name, String... modIds) {
+        ConditionalRecipe.Builder conditional = ConditionalRecipe.builder()
                 .addCondition(new ModLoadedCondition("tconstruct"))
-                .addCondition(new ModLoadedCondition("ad_astra"))
-                .addCondition(new ScarcityConfigCondition(ScarcityConfigCondition.SPACE_SUIT_MODIFIERS))
-                .addRecipe(builder::save)
-                .build(consumer, ResourceLocation.fromNamespaceAndPath(Scarcity.MOD_ID, "tools/modifiers/" + name));
+                .addCondition(new ScarcityConfigCondition(ScarcityConfigCondition.SPACE_SUIT_MODIFIERS));
+        for (String modId : modIds) {
+            conditional.addCondition(new ModLoadedCondition(modId));
+        }
+        conditional.addRecipe(builder::save).build(consumer, ResourceLocation.fromNamespaceAndPath(Scarcity.MOD_ID, "tools/modifiers/" + name));
     }
 }

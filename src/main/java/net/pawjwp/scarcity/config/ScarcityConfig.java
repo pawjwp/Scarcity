@@ -81,6 +81,8 @@ public class ScarcityConfig {
     public static boolean enableTinkersTools;
     public static boolean enableSpaceSuitModifiers;
     public static int lifeSupportOxygenInterval = 12; // load the default to avoid dividing by 0 before the config loads
+    public static double insulatedCold;
+    public static double insulatedHeat;
     public static boolean enableExDeorumToolOverrides;
     public static boolean enableMachineSieve;
     public static int machineSieveEnergyPerTick;
@@ -212,6 +214,8 @@ public class ScarcityConfig {
         enableTinkersTools = COMMON.enableTinkersTools.get();
         enableSpaceSuitModifiers = COMMON.enableSpaceSuitModifiers.get();
         lifeSupportOxygenInterval = COMMON.lifeSupportOxygenInterval.get();
+        insulatedCold = COMMON.insulatedCold.get();
+        insulatedHeat = COMMON.insulatedHeat.get();
         enableExDeorumToolOverrides = COMMON.enableExDeorumToolOverrides.get();
         enableMachineSieve = COMMON.enableMachineSieve.get();
         machineSieveEnergyPerTick = COMMON.machineSieveEnergyPerTick.get();
@@ -326,6 +330,8 @@ public class ScarcityConfig {
         public final ForgeConfigSpec.BooleanValue enableTinkersTools;
         public final ForgeConfigSpec.BooleanValue enableSpaceSuitModifiers;
         public final ForgeConfigSpec.IntValue lifeSupportOxygenInterval;
+        public final ForgeConfigSpec.DoubleValue insulatedCold;
+        public final ForgeConfigSpec.DoubleValue insulatedHeat;
         public final ForgeConfigSpec.BooleanValue enableExDeorumToolOverrides;
         public final ForgeConfigSpec.BooleanValue enableMachineSieve;
         public final ForgeConfigSpec.IntValue machineSieveEnergyPerTick;
@@ -616,7 +622,7 @@ public class ScarcityConfig {
                     .define("enable_tinkers_tools", true);
 
             enableSpaceSuitModifiers = builder
-                    .comment("Enable the Tinkers Construct armor modifiers replicate features of Ad Astra space suits.")
+                    .comment("Enable the Tinkers Construct armor modifiers that replicate features of Ad Astra space suits.")
                     .comment("Requires Tinkers Construct and Ad Astra.")
                     .define("enable_space_suit_modifiers", true);
 
@@ -626,6 +632,14 @@ public class ScarcityConfig {
                     .comment("How often the Life Support modifier consumes 1 mB of oxygen from its tank, in ticks.")
                     .comment("Defaults to 12, which makes 1000 mB of oxygen last 10 minutes.")
                     .defineInRange("oxygen_use_interval", 12, 1, 1200);
+
+            insulatedCold = builder
+                    .comment("Cold insulation from each armor piece with the Insulated modifier.")
+                    .defineInRange("insulated_cold_insulation", 2.5, 0.0, 1000.0);
+
+            insulatedHeat = builder
+                    .comment("Heat insulation from each armor piece with the Insulated modifier.")
+                    .defineInRange("insulated_heat_insulation", 2.5, 0.0, 1000.0);
 
             builder.pop(); // space_suit
 

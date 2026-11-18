@@ -30,6 +30,8 @@ public class ScarcityModifiers extends AbstractModifierProvider {
                 .levelDisplay(ModifierLevelDisplay.NO_LEVELS)
                 .addModule(ModifierRequirementsModule.builder().requireModifier(SpaceSuitModifiers.SEALED, 1).modifierKey(SpaceSuitModifiers.LIFE_SUPPORT).build())
                 .addModules(StatBoostModule.add(ToolTankHelper.CAPACITY_STAT).flat(FluidType.BUCKET_VOLUME), ToolTankHelper.TANK_HANDLER, LifeSupportModule.INSTANCE);
+        // Cold Sweat mod insulation modifier
+        buildModifier(TinkersCompat.INSULATED, new ModLoadedCondition("cold_sweat")).levelDisplay(ModifierLevelDisplay.NO_LEVELS);
     }
 
     @Override

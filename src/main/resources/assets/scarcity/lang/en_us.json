@@ -71,6 +71,9 @@
   "modifier.scarcity.life_support.flavor": "Breathe easier",
   "modifier.scarcity.life_support.description": "Adds an oxygen tank, which consumes oxygen to allow you to breathe in places without air. Requires all pieces of armor to be Sealed for full effects.",
   "modifier.scarcity.life_support.requirements": "The chestplate must be Sealed first.",
+  "modifier.scarcity.insulated": "Insulated",
+  "modifier.scarcity.insulated.flavor": "Protection from the elements",
+  "modifier.scarcity.insulated.description": "Lines the armor with insulation, slowing how fast you overheat or freeze.",
 
   "block.scarcity.machine_sieve": "Particulate Sieve",
   "item.scarcity.sieve_heavy_augment": "Heavy Agitator",
