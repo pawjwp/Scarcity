@@ -19,6 +19,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.pawjwp.scarcity.attribute.ScarcityAttributes;
 import net.pawjwp.scarcity.compat.Mods;
+import net.pawjwp.scarcity.compat.adastra.SpaceSuitClient;
 import net.pawjwp.scarcity.compat.adastra.SpaceSuitModifiers;
 import net.pawjwp.scarcity.compat.coldsweat.ColdSweatCompat;
 import net.pawjwp.scarcity.compat.coldsweat.InsulatingArmor;
@@ -164,6 +165,9 @@ public class Scarcity
             }
             if (Mods.THERMAL && Mods.EX_DEORUM) {
                 event.enqueueWork(ThermalClient::registerScreens);
+            }
+            if (Mods.TINKERS && Mods.AD_ASTRA) {
+                MinecraftForge.EVENT_BUS.addListener(SpaceSuitClient::renderOxygenGauge);
             }
             if (Mods.THIRST) {
                 MinecraftForge.EVENT_BUS.addListener(CamelPackClient::renderSlotSigns);
