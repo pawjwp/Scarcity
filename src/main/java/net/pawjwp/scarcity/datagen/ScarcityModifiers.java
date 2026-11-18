@@ -2,10 +2,15 @@ package net.pawjwp.scarcity.datagen;
 
 import net.minecraft.data.PackOutput;
 import net.minecraftforge.common.crafting.conditions.ModLoadedCondition;
+import net.minecraftforge.fluids.FluidType;
+import net.pawjwp.scarcity.compat.adastra.LifeSupportModule;
 import net.pawjwp.scarcity.compat.adastra.SpaceSuitModifiers;
 import net.pawjwp.scarcity.compat.tinkers.TinkersCompat;
 import slimeknights.tconstruct.library.data.tinkering.AbstractModifierProvider;
+import slimeknights.tconstruct.library.modifiers.modules.build.ModifierRequirementsModule;
+import slimeknights.tconstruct.library.modifiers.modules.build.StatBoostModule;
 import slimeknights.tconstruct.library.modifiers.util.ModifierLevelDisplay;
+import slimeknights.tconstruct.library.tools.capability.fluid.ToolTankHelper;
 
 public class ScarcityModifiers extends AbstractModifierProvider {
     public ScarcityModifiers(PackOutput packOutput) {
@@ -18,7 +23,13 @@ public class ScarcityModifiers extends AbstractModifierProvider {
         buildModifier(TinkersCompat.HEAVY_HAMMERING).levelDisplay(ModifierLevelDisplay.NO_LEVELS);
 
         // Space suit modifiers, functionality is handled in SpaceSuitModifiers
-        buildModifier(SpaceSuitModifiers.SEALED, new ModLoadedCondition("ad_astra")).levelDisplay(ModifierLevelDisplay.NO_LEVELS);
+        ModLoadedCondition adAstra = new ModLoadedCondition("ad_astra");
+        buildModifier(SpaceSuitModifiers.SEALED, adAstra).levelDisplay(ModifierLevelDisplay.NO_LEVELS);
+        // Modifer that adds a tank to a chestplate with sealed and allows breathing from it
+        buildModifier(SpaceSuitModifiers.LIFE_SUPPORT, adAstra)
+                .levelDisplay(ModifierLevelDisplay.NO_LEVELS)
+                .addModule(ModifierRequirementsModule.builder().requireModifier(SpaceSuitModifiers.SEALED, 1).modifierKey(SpaceSuitModifiers.LIFE_SUPPORT).build())
+                .addModules(StatBoostModule.add(ToolTankHelper.CAPACITY_STAT).flat(FluidType.BUCKET_VOLUME), ToolTankHelper.TANK_HANDLER, LifeSupportModule.INSTANCE);
     }
 
     @Override

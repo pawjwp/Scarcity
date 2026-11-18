@@ -67,6 +67,10 @@
   "modifier.scarcity.sealed": "Sealed",
   "modifier.scarcity.sealed.flavor": "Airtight!",
   "modifier.scarcity.sealed.description": "Seals your armor like a space suit, making it airtight and providing protection from the vacuum of space. You'll still need a way to breathe though.",
+  "modifier.scarcity.life_support": "Life Support",
+  "modifier.scarcity.life_support.flavor": "Breathe easier",
+  "modifier.scarcity.life_support.description": "Adds an oxygen tank, which consumes oxygen to allow you to breathe in places without air. Requires all pieces of armor to be Sealed for full effects.",
+  "modifier.scarcity.life_support.requirements": "The chestplate must be Sealed first.",
 
   "block.scarcity.machine_sieve": "Particulate Sieve",
   "item.scarcity.sieve_heavy_augment": "Heavy Agitator",

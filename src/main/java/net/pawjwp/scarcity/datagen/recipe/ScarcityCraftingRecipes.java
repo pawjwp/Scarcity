@@ -14,6 +14,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.crafting.ConditionalRecipe;
 import net.minecraftforge.common.crafting.conditions.ModLoadedCondition;
+import earth.terrarium.adastra.common.registry.ModItems;
 import earth.terrarium.adastra.common.tags.ModItemTags;
 import net.pawjwp.scarcity.Scarcity;
 import net.pawjwp.scarcity.compat.adastra.SpaceSuitModifiers;
@@ -313,6 +314,14 @@ public class ScarcityCraftingRecipes {
                 .addInput(ScarcityItems.INSULATED_HYDRAULIC_FABRIC.get())
                 .addInput(ModItemTags.STEEL_PLATES)
                 .setMaxLevel(1), "sealed");
+
+        // Adds life support to a chestplate, allowing the wearer to breathe without air
+        spaceSuitModifier(consumer, ModifierRecipeBuilder.modifier(SpaceSuitModifiers.LIFE_SUPPORT)
+                .setTools(TinkerTags.Items.CHESTPLATES)
+                .addInput(ModItems.GAS_TANK.get())
+                .addInput(ModItems.OXYGEN_GEAR.get())
+                .addInput(ModItems.GAS_TANK.get())
+                .setMaxLevel(1), "life_support");
     }
 
     // A space suit modifier recipe, loads only when Tinkers' and Ad Astra are present and the config option are enabled
