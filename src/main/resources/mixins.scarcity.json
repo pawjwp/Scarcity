@@ -42,6 +42,7 @@
     "compat.PorcelainBucketCapabilityProviderMixin",
     "compat.PorcelainBucketMixin",
     "compat.SmelteryTankMixin",
+    "compat.SpaceSuitItemMixin",
     "compat.SpecialMobDataMixin",
     "compat.TankUpgradeWrapperMixin",
     "compat.TileEntityElectricPumpMixin",
