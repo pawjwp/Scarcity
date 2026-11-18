@@ -19,6 +19,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.pawjwp.scarcity.attribute.ScarcityAttributes;
 import net.pawjwp.scarcity.compat.Mods;
+import net.pawjwp.scarcity.compat.adastra.SpaceSuitModifiers;
 import net.pawjwp.scarcity.compat.coldsweat.ColdSweatCompat;
 import net.pawjwp.scarcity.compat.coldsweat.InsulatingArmor;
 import net.pawjwp.scarcity.compat.curios.CamelPackRenderer;
@@ -67,6 +68,9 @@ public class Scarcity
 
         if (Mods.TINKERS) {
             TinkersCompat.register(modEventBus);
+        }
+        if (Mods.TINKERS && Mods.AD_ASTRA) {
+            SpaceSuitModifiers.register();
         }
         if (Mods.THERMAL && Mods.EX_DEORUM) {
             ThermalCompat.register(modEventBus);

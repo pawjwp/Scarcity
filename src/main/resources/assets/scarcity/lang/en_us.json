@@ -64,6 +64,9 @@
   "modifier.scarcity.heavy_hammering": "Heavy-Hammering",
   "modifier.scarcity.heavy_hammering.flavor": "Strong enough to smash compressed blocks",
   "modifier.scarcity.heavy_hammering.description": "The hammer can break compressed blocks like a compressed hammer.",
+  "modifier.scarcity.sealed": "Sealed",
+  "modifier.scarcity.sealed.flavor": "Airtight!",
+  "modifier.scarcity.sealed.description": "Seals your armor like a space suit, making it airtight and providing protection from the vacuum of space. You'll still need a way to breathe though.",
 
   "block.scarcity.machine_sieve": "Particulate Sieve",
   "item.scarcity.sieve_heavy_augment": "Heavy Agitator",

@@ -3,6 +3,7 @@ package net.pawjwp.scarcity.datagen;
 import net.minecraft.data.PackOutput;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.pawjwp.scarcity.Scarcity;
+import net.pawjwp.scarcity.compat.adastra.SpaceSuitModifiers;
 import net.pawjwp.scarcity.compat.tinkers.TinkersCompat;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.data.tinkering.AbstractModifierTagProvider;
@@ -17,6 +18,7 @@ public class ScarcityModifierTags extends AbstractModifierTagProvider {
     @Override
     protected void addTags() {
         tag(TinkerTags.Modifiers.HARVEST_UPGRADES).add(TinkersCompat.HEAVY_HAMMERING);
+        tag(TinkerTags.Modifiers.GENERAL_SLOTLESS).add(SpaceSuitModifiers.SEALED);
     }
 
     @Override

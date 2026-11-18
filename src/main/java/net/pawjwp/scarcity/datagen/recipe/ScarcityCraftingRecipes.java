@@ -14,7 +14,9 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.crafting.ConditionalRecipe;
 import net.minecraftforge.common.crafting.conditions.ModLoadedCondition;
+import earth.terrarium.adastra.common.tags.ModItemTags;
 import net.pawjwp.scarcity.Scarcity;
+import net.pawjwp.scarcity.compat.adastra.SpaceSuitModifiers;
 import net.pawjwp.scarcity.compat.coldsweat.InsulatingArmor;
 import net.pawjwp.scarcity.compat.curios.InsulationItems;
 import net.pawjwp.scarcity.compat.thirst.CamelPacks;
@@ -22,6 +24,7 @@ import net.pawjwp.scarcity.compat.tinkers.TinkersCompat;
 import net.pawjwp.scarcity.config.ScarcityConfigCondition;
 import net.pawjwp.scarcity.item.ScarcityItems;
 import net.pawjwp.scarcity.recipe.ScarcityRecipeSerializers;
+import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.recipe.modifiers.adding.ModifierRecipeBuilder;
 import slimeknights.tconstruct.library.recipe.tinkerstation.building.ToolBuildingRecipeBuilder;
 import slimeknights.tconstruct.library.tools.SlotType;
@@ -300,5 +303,25 @@ public class ScarcityCraftingRecipes {
                         .setSlots(SlotType.UPGRADE, 1)
                         .save(c))
                 .build(consumer, ResourceLocation.fromNamespaceAndPath(Scarcity.MOD_ID, "tools/modifiers/heavy_hammering"));
+
+        // Seals an armor piece, four sealed pieces allow space suit modifiers to work
+        spaceSuitModifier(consumer, ModifierRecipeBuilder.modifier(SpaceSuitModifiers.SEALED)
+                .setTools(TinkerTags.Items.WORN_ARMOR)
+                .addInput(ModItemTags.STEEL_PLATES)
+                .addInput(ScarcityItems.INSULATED_HYDRAULIC_FABRIC.get())
+                .addInput(Tags.Items.GLASS_COLORLESS)
+                .addInput(ScarcityItems.INSULATED_HYDRAULIC_FABRIC.get())
+                .addInput(ModItemTags.STEEL_PLATES)
+                .setMaxLevel(1), "sealed");
+    }
+
+    // A space suit modifier recipe, loads only when Tinkers' and Ad Astra are present and the config option are enabled
+    private static void spaceSuitModifier(Consumer<FinishedRecipe> consumer, ModifierRecipeBuilder builder, String name) {
+        ConditionalRecipe.builder()
+                .addCondition(new ModLoadedCondition("tconstruct"))
+                .addCondition(new ModLoadedCondition("ad_astra"))
+                .addCondition(new ScarcityConfigCondition(ScarcityConfigCondition.SPACE_SUIT_MODIFIERS))
+                .addRecipe(builder::save)
+                .build(consumer, ResourceLocation.fromNamespaceAndPath(Scarcity.MOD_ID, "tools/modifiers/" + name));
     }
 }

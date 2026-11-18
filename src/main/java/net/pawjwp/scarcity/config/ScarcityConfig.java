@@ -79,6 +79,7 @@ public class ScarcityConfig {
 
     // ex deorum compat features
     public static boolean enableTinkersTools;
+    public static boolean enableSpaceSuitModifiers;
     public static boolean enableExDeorumToolOverrides;
     public static boolean enableMachineSieve;
     public static int machineSieveEnergyPerTick;
@@ -208,6 +209,7 @@ public class ScarcityConfig {
 
         // ex deorum compat features
         enableTinkersTools = COMMON.enableTinkersTools.get();
+        enableSpaceSuitModifiers = COMMON.enableSpaceSuitModifiers.get();
         enableExDeorumToolOverrides = COMMON.enableExDeorumToolOverrides.get();
         enableMachineSieve = COMMON.enableMachineSieve.get();
         machineSieveEnergyPerTick = COMMON.machineSieveEnergyPerTick.get();
@@ -320,6 +322,7 @@ public class ScarcityConfig {
 
         // ex deorum compat features
         public final ForgeConfigSpec.BooleanValue enableTinkersTools;
+        public final ForgeConfigSpec.BooleanValue enableSpaceSuitModifiers;
         public final ForgeConfigSpec.BooleanValue enableExDeorumToolOverrides;
         public final ForgeConfigSpec.BooleanValue enableMachineSieve;
         public final ForgeConfigSpec.IntValue machineSieveEnergyPerTick;
@@ -608,6 +611,11 @@ public class ScarcityConfig {
                     .comment("Enable the Tinkers Construct Crook and Crushing Hammer.")
                     .comment("Requires Tinkers Construct and Ex Deorum.")
                     .define("enable_tinkers_tools", true);
+
+            enableSpaceSuitModifiers = builder
+                    .comment("Enable the Tinkers Construct armor modifiers replicate features of Ad Astra space suits.")
+                    .comment("Requires Tinkers Construct and Ad Astra.")
+                    .define("enable_space_suit_modifiers", true);
 
             enableExDeorumToolOverrides = builder
                     .comment("Enable Ex Deorum overrides for Scarcity's Tinkers tools:")
