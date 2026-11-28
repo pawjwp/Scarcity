@@ -1,0 +1,47 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tconstruct"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "ad_astra"
+        },
+        {
+          "type": "scarcity:config",
+          "flag": "enable_space_suit_modifiers"
+        }
+      ],
+      "recipe": {
+        "type": "tconstruct:modifier",
+        "allow_crystal": true,
+        "inputs": [
+          {
+            "tag": "ad_astra:steel_plates"
+          },
+          {
+            "item": "scarcity:insulated_hydraulic_fabric"
+          },
+          {
+            "tag": "forge:glass/colorless"
+          },
+          {
+            "item": "scarcity:insulated_hydraulic_fabric"
+          },
+          {
+            "tag": "ad_astra:steel_plates"
+          }
+        ],
+        "level": 1,
+        "result": "scarcity:sealed",
+        "tools": {
+          "tag": "tconstruct:modifiable/armor/worn"
+        }
+      }
+    }
+  ]
+}

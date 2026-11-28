@@ -1,0 +1,41 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tconstruct"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "ad_astra"
+        },
+        {
+          "type": "scarcity:config",
+          "flag": "enable_space_suit_modifiers"
+        }
+      ],
+      "recipe": {
+        "type": "tconstruct:modifier",
+        "allow_crystal": true,
+        "inputs": [
+          {
+            "item": "ad_astra:gas_tank"
+          },
+          {
+            "item": "ad_astra:oxygen_gear"
+          },
+          {
+            "item": "ad_astra:gas_tank"
+          }
+        ],
+        "level": 1,
+        "result": "scarcity:life_support",
+        "tools": {
+          "tag": "tconstruct:modifiable/armor/chestplate"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "condition": {
+    "type": "forge:mod_loaded",
+    "modid": "ad_astra"
+  },
+  "level_display": "tconstruct:no_levels",
+  "modules": [
+    {
+      "type": "tconstruct:requirements",
+      "display_modifiers": [
+        {
+          "level": 1,
+          "name": "scarcity:sealed"
+        }
+      ],
+      "requirement": {
+        "type": "tconstruct:has_modifier",
+        "check": "all",
+        "modifier": {
+          "type": "tconstruct:single",
+          "modifier": "scarcity:sealed"
+        }
+      },
+      "translation_key": "modifier.scarcity.life_support.requirements"
+    },
+    {
+      "type": "tconstruct:stat_boost",
+      "flat": 1000.0,
+      "operation": "add",
+      "stat": "tconstruct:tank_capacity"
+    },
+    {
+      "type": "tconstruct:trait",
+      "fixed_level": true,
+      "level": 1,
+      "name": "tconstruct:tank_handler"
+    },
+    {
+      "type": "scarcity:life_support"
+    }
+  ],
+  "tooltip_display": "always"
+}

@@ -1,2 +1,4 @@
-// 1.20.1	2026-11-12T23:44:16.7666613	Scarcity Modifier Tags
+// 1.20.1	2026-11-28T11:29:36.7464004	Scarcity Modifier Tags
+ef54254b0fb20afe29ee34708dc54187943332ce data/tconstruct/tinkering/tags/modifiers/defense/special.json
+f3d4f86f818243e7ceee5849f1dde04405fe09a3 data/tconstruct/tinkering/tags/modifiers/slotless/general.json
 a77d6e6b6da886c46aa152b9803a5f11042c8000 data/tconstruct/tinkering/tags/modifiers/upgrades/harvest.json

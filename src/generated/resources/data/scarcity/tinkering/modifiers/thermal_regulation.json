@@ -1,0 +1,76 @@
+{
+  "condition": {
+    "type": "forge:mod_loaded",
+    "modid": "ad_astra"
+  },
+  "level_display": "tconstruct:no_levels",
+  "modules": [
+    {
+      "type": "mantle:load_condition",
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "cold_sweat"
+        },
+        {
+          "type": "scarcity:config",
+          "flag": "enable_insulated_modifier"
+        }
+      ],
+      "if_false": {
+        "type": "tconstruct:requirements",
+        "display_modifiers": [
+          {
+            "level": 1,
+            "name": "scarcity:sealed"
+          }
+        ],
+        "requirement": {
+          "type": "tconstruct:has_modifier",
+          "check": "all",
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:sealed"
+          }
+        },
+        "translation_key": "modifier.scarcity.thermal_regulation.requirements"
+      },
+      "if_true": {
+        "type": "tconstruct:requirements",
+        "display_modifiers": [
+          {
+            "level": 1,
+            "name": "scarcity:sealed"
+          },
+          {
+            "level": 1,
+            "name": "scarcity:insulated"
+          }
+        ],
+        "requirement": {
+          "type": "mantle:and",
+          "predicates": [
+            {
+              "type": "tconstruct:has_modifier",
+              "check": "all",
+              "modifier": {
+                "type": "tconstruct:single",
+                "modifier": "scarcity:sealed"
+              }
+            },
+            {
+              "type": "tconstruct:has_modifier",
+              "check": "all",
+              "modifier": {
+                "type": "tconstruct:single",
+                "modifier": "scarcity:insulated"
+              }
+            }
+          ]
+        },
+        "translation_key": "modifier.scarcity.thermal_regulation.requirements"
+      }
+    }
+  ],
+  "tooltip_display": "always"
+}

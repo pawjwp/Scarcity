@@ -1,0 +1,41 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tconstruct"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "cold_sweat"
+        },
+        {
+          "type": "scarcity:config",
+          "flag": "enable_insulated_modifier"
+        }
+      ],
+      "recipe": {
+        "type": "tconstruct:modifier",
+        "allow_crystal": true,
+        "inputs": [
+          {
+            "tag": "minecraft:wool"
+          },
+          {
+            "item": "scarcity:insulated_hydraulic_fabric"
+          },
+          {
+            "tag": "minecraft:wool"
+          }
+        ],
+        "level": 1,
+        "result": "scarcity:insulated",
+        "tools": {
+          "tag": "tconstruct:modifiable/armor/worn"
+        }
+      }
+    }
+  ]
+}

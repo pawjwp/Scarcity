@@ -1,2 +1,7 @@
-// 1.20.1	2026-07-06T21:59:44.479369	Scarcity Modifiers
+// 1.20.1	2026-11-28T11:29:36.7484001	Scarcity Modifiers
+c44b49b3ebc2988deda4ede84fb71241f4cb61aa data/scarcity/tinkering/modifiers/heat_shielding.json
 358afc506ee952dc6e3c09cf51efafff7b3b55a4 data/scarcity/tinkering/modifiers/heavy_hammering.json
+232961fb47e8a492287f68afd85d09e6094cd5d0 data/scarcity/tinkering/modifiers/insulated.json
+dbff5f14485bf44c7fd2db47d4291d944927080c data/scarcity/tinkering/modifiers/life_support.json
+e39400554855bdd5eb1d95a3161c2ade4af876bc data/scarcity/tinkering/modifiers/sealed.json
+b12eb937aad1df4209688487de0c1af031da1351 data/scarcity/tinkering/modifiers/thermal_regulation.json

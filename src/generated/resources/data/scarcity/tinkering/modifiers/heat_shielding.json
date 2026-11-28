@@ -1,0 +1,32 @@
+{
+  "condition": {
+    "type": "forge:mod_loaded",
+    "modid": "ad_astra"
+  },
+  "level_display": "tconstruct:no_levels",
+  "modules": [
+    {
+      "type": "tconstruct:requirements",
+      "display_modifiers": [
+        {
+          "level": 1,
+          "name": "scarcity:thermal_regulation"
+        }
+      ],
+      "requirement": {
+        "type": "tconstruct:has_modifier",
+        "check": "all",
+        "modifier": {
+          "type": "tconstruct:single",
+          "modifier": "scarcity:thermal_regulation"
+        }
+      },
+      "translation_key": "modifier.scarcity.heat_shielding.requirements"
+    },
+    {
+      "type": "tconstruct:volatile_flag",
+      "flag": "tconstruct:indestructible"
+    }
+  ],
+  "tooltip_display": "always"
+}
