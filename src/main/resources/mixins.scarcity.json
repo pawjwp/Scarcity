@@ -57,6 +57,7 @@
     "ZombieVillagerMixin"
   ],
   "client": [
+    "compat.ArmorModelManagerMixin",
     "compat.TitleScreenMixin"
   ],
   "server": [],
