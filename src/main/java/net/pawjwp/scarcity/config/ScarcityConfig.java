@@ -774,7 +774,7 @@ public class ScarcityConfig {
 
             woolInsulationCold = builder
                     .comment("Cold insulation from wearing Wool Insulation.")
-                    .defineInRange("wool_cold_insulation", 12.0, 0.0, 1000.0);
+                    .defineInRange("wool_cold_insulation", 24.0, 0.0, 1000.0);
 
             woolInsulationHeat = builder
                     .comment("Heat insulation from wearing Wool Insulation.")
@@ -782,7 +782,7 @@ public class ScarcityConfig {
 
             insulatedCold = builder
                     .comment("Cold insulation from each Tinkers armor piece with the Insulated modifier.")
-                    .defineInRange("modifier_cold_insulation", 2.5, 0.0, 1000.0);
+                    .defineInRange("modifier_cold_insulation", 7.5, 0.0, 1000.0);
 
             insulatedHeat = builder
                     .comment("Heat insulation from each Tinkers armor piece with the Insulated modifier.")
@@ -830,7 +830,7 @@ public class ScarcityConfig {
 
             snowHatCold = builder
                     .comment("Cold insulation from wearing the Snow Hat.")
-                    .defineInRange("hat_cold_insulation", 7.0, 0.0, 1000.0);
+                    .defineInRange("hat_cold_insulation", 6.0, 0.0, 1000.0);
 
             snowHatHeat = builder
                     .comment("Heat insulation from wearing the Snow Hat.")
@@ -838,7 +838,7 @@ public class ScarcityConfig {
 
             snowCoatCold = builder
                     .comment("Cold insulation from wearing the Snow Coat.")
-                    .defineInRange("coat_cold_insulation", 12.0, 0.0, 1000.0);
+                    .defineInRange("coat_cold_insulation", 11.0, 0.0, 1000.0);
 
             snowCoatHeat = builder
                     .comment("Heat insulation from wearing the Snow Coat.")
@@ -846,7 +846,7 @@ public class ScarcityConfig {
 
             snowPantsCold = builder
                     .comment("Cold insulation from wearing the Snow Pants.")
-                    .defineInRange("pants_cold_insulation", 10.0, 0.0, 1000.0);
+                    .defineInRange("pants_cold_insulation", 9.0, 0.0, 1000.0);
 
             snowPantsHeat = builder
                     .comment("Heat insulation from wearing the Snow Pants.")
