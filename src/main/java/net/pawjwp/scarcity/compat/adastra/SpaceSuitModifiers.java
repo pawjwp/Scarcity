@@ -29,7 +29,7 @@ public final class SpaceSuitModifiers {
     // Check if a Tinkers' armor piece is sealed and part of the right suit tags
     public static boolean countsAsSuitPiece(ItemStack stack, TagKey<Item> tag) {
         if (tag.equals(ModItemTags.SPACE_SUITS)) return hasModifier(stack, SEALED);
-        if (tag.equals(ModItemTags.FREEZE_RESISTANT_ARMOR)) return hasModifier(stack, THERMAL_REGULATION);
+        if (tag.equals(ModItemTags.FREEZE_RESISTANT_ARMOR) || tag.equals(ModItemTags.HEAT_RESISTANT_ARMOR)) return hasModifier(stack, THERMAL_REGULATION);
         return false;
     }
 

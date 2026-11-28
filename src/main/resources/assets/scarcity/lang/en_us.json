@@ -76,7 +76,7 @@
   "modifier.scarcity.insulated.description": "Lines the armor with insulation, slowing how fast you overheat or freeze.",
   "modifier.scarcity.thermal_regulation": "Thermal Regulation",
   "modifier.scarcity.thermal_regulation.flavor": "Able to withstand the cold vacuum of space",
-  "modifier.scarcity.thermal_regulation.description": "Regulates the temperature of your armor, allowing you to withstand the the extreme cold of other planets and deep space.",
+  "modifier.scarcity.thermal_regulation.description": "Regulates the temperature of your armor, allowing you to withstand the extreme heat and cold of other planets and deep space.",
   "modifier.scarcity.thermal_regulation.requirements": "The armor must be sealed and insulated first.",
 
   "block.scarcity.machine_sieve": "Particulate Sieve",

@@ -34,7 +34,7 @@ public class ScarcityModifiers extends AbstractModifierProvider {
                 .addModules(StatBoostModule.add(ToolTankHelper.CAPACITY_STAT).flat(FluidType.BUCKET_VOLUME), ToolTankHelper.TANK_HANDLER, LifeSupportModule.INSTANCE);
         // Cold Sweat mod insulation modifier
         buildModifier(TinkersCompat.INSULATED, new ModLoadedCondition("cold_sweat")).levelDisplay(ModifierLevelDisplay.NO_LEVELS);
-        // Ad Astra cold damage protection and Cold Sweat insulation
+        // Ad Astra heat and cold damage protection and Cold Sweat insulation
         buildModifier(SpaceSuitModifiers.THERMAL_REGULATION, adAstra)
                 .levelDisplay(ModifierLevelDisplay.NO_LEVELS)
                 .addModule(new ConditionalModifierModule(
