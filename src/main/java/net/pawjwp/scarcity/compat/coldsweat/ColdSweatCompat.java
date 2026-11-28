@@ -86,9 +86,11 @@ public final class ColdSweatCompat {
         if (cold == 0 && heat == 0) {
             return;
         }
+        // Hide insulation tooltip if they fail their item requirement (for Tinkers' armor without the modifier)
+        ValueGetter<Boolean> hideIfUnmet = ValueGetter.of(sources -> !item.test((ItemStack) sources.get("item"), true));
         event.addRegistryEntry(ModRegistries.INSULATOR_DATA, new InsulatorData(
                 new NegatableList<>(item), slot,
                 List.of(new StaticInsulation(cold, heat)), entity, new AttributeModifierMap(),
-                new HashMap<>(), ValueGetter.constant(true), ValueGetter.constant(false), hint));
+                new HashMap<>(), ValueGetter.constant(true), hideIfUnmet, hint));
     }
 }
