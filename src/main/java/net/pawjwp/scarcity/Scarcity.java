@@ -35,6 +35,7 @@ import net.pawjwp.scarcity.compat.thirst.PurityTagging;
 import net.pawjwp.scarcity.compat.refurbished.RefurbishedCompat;
 import net.pawjwp.scarcity.compat.thermal.ThermalClient;
 import net.pawjwp.scarcity.compat.thermal.ThermalCompat;
+import net.pawjwp.scarcity.compat.tinkers.ModifierModelLayer;
 import net.pawjwp.scarcity.compat.tinkers.TinkersClient;
 import net.pawjwp.scarcity.compat.tinkers.TinkersCompat;
 import net.minecraftforge.common.crafting.CraftingHelper;
@@ -199,15 +200,26 @@ public class Scarcity
             }
         }
 
-        // Draws a camel pack worn in the chestplate slot
+        // Draws a camel pack worn in the chestplate slot, and the models of Tinkers' armor modifiers
         @SubscribeEvent
         public static void onAddLayers(EntityRenderersEvent.AddLayers event)
         {
-            if (Mods.THIRST && !Mods.CURIOS) {
-                for (String skin : event.getSkins()) {
-                    PlayerRenderer renderer = event.getSkin(skin);
+            for (String skin : event.getSkins()) {
+                PlayerRenderer renderer = event.getSkin(skin);
+                if (Mods.THIRST && !Mods.CURIOS) {
                     renderer.addLayer(new CamelPackLayer(renderer));
                 }
+                if (Mods.TINKERS) {
+                    renderer.addLayer(new ModifierModelLayer(renderer));
+                }
+            }
+        }
+
+        @SubscribeEvent
+        public static void onRegisterAdditionalModels(ModelEvent.RegisterAdditional event)
+        {
+            if (Mods.TINKERS) {
+                ModifierModelLayer.registerModels(event);
             }
         }
     }
