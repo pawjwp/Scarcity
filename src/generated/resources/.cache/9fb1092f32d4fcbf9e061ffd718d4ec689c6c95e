@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-28T11:29:36.7484001	Recipes
+// 1.20.1	2026-11-28T12:04:57.0841022	Recipes
 bebb6789aa856418e38a500403e0934b2c8d33cc data/scarcity/advancements/recipes/misc/filtration_pocket.json
 c6248fdba76768225f499729419eae5d4b88f3a6 data/scarcity/advancements/recipes/misc/insulated_hydraulic_fabric.json
 72158bb9a402a62f2420cff6041b60d495275981 data/scarcity/advancements/recipes/misc/water_filter.json
@@ -13,6 +13,7 @@ da5c6c6d527b1e6ea7c07805d830eec2763b458e data/scarcity/recipes/desert_tunic.json
 08ec4dc686125d5a3fec84d26cfe9d9dd5c61b7d data/scarcity/recipes/filtration_pocket.json
 b2d07bbf990d1f0744f8f11d23ef1006e39418ae data/scarcity/recipes/insulated_hydraulic_fabric.json
 caa555b5fa3ef0dab54e7ee955937311586a3207 data/scarcity/recipes/leather_insulation.json
+79a54ffb32bdebd05b9ef98cd0b2b26c461f4e1c data/scarcity/recipes/organic_fiber_insulation.json
 59a649ab3995da3ee6df2c00fd2c1de8115392f1 data/scarcity/recipes/snow_boots.json
 9a9a5dbf735ce29a5f9b77b06cfa8a2536ed2fb6 data/scarcity/recipes/snow_coat.json
 1f13edc2b9f8f2744cd745ace1d5002febed1dd7 data/scarcity/recipes/snow_hat.json

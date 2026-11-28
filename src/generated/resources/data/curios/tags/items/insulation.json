@@ -11,6 +11,10 @@
     {
       "id": "scarcity:wool_insulation",
       "required": false
+    },
+    {
+      "id": "scarcity:organic_fiber_insulation",
+      "required": false
     }
   ]
 }

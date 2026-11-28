@@ -120,6 +120,8 @@ public class ScarcityConfig {
     public static double leatherInsulationHeat;
     public static double woolInsulationCold;
     public static double woolInsulationHeat;
+    public static double organicFiberInsulationCold;
+    public static double organicFiberInsulationHeat;
     public static double insulatedCold;
     public static double insulatedHeat;
 
@@ -258,6 +260,8 @@ public class ScarcityConfig {
         leatherInsulationHeat = COMMON.leatherInsulationHeat.get();
         woolInsulationCold = COMMON.woolInsulationCold.get();
         woolInsulationHeat = COMMON.woolInsulationHeat.get();
+        organicFiberInsulationCold = COMMON.organicFiberInsulationCold.get();
+        organicFiberInsulationHeat = COMMON.organicFiberInsulationHeat.get();
         insulatedCold = COMMON.insulatedCold.get();
         insulatedHeat = COMMON.insulatedHeat.get();
 
@@ -380,6 +384,8 @@ public class ScarcityConfig {
         public final ForgeConfigSpec.DoubleValue leatherInsulationHeat;
         public final ForgeConfigSpec.DoubleValue woolInsulationCold;
         public final ForgeConfigSpec.DoubleValue woolInsulationHeat;
+        public final ForgeConfigSpec.DoubleValue organicFiberInsulationCold;
+        public final ForgeConfigSpec.DoubleValue organicFiberInsulationHeat;
         public final ForgeConfigSpec.DoubleValue insulatedCold;
         public final ForgeConfigSpec.DoubleValue insulatedHeat;
 
@@ -803,6 +809,14 @@ public class ScarcityConfig {
             woolInsulationHeat = builder
                     .comment("Heat insulation from wearing Wool Insulation.")
                     .defineInRange("wool_heat_insulation", 0.0, 0.0, 1000.0);
+
+            organicFiberInsulationCold = builder
+                    .comment("Cold insulation from wearing Organic Fiber Insulation.")
+                    .defineInRange("organic_fiber_cold_insulation", 10.0, 0.0, 1000.0);
+
+            organicFiberInsulationHeat = builder
+                    .comment("Heat insulation from wearing Organic Fiber Insulation.")
+                    .defineInRange("organic_fiber_heat_insulation", 10.0, 0.0, 1000.0);
 
             insulatedCold = builder
                     .comment("Cold insulation from each Tinkers armor piece with the Insulated modifier.")

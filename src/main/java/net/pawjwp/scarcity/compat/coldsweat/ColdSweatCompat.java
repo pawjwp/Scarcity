@@ -50,6 +50,7 @@ public final class ColdSweatCompat {
             addInsulator(event, InsulationItems.STILLSUIT.get(), Insulation.Slot.CURIO, ScarcityConfig.stillsuitColdInsulation, ScarcityConfig.stillsuitHeatInsulation);
             addInsulator(event, InsulationItems.LEATHER_INSULATION.get(), Insulation.Slot.CURIO, ScarcityConfig.leatherInsulationCold, ScarcityConfig.leatherInsulationHeat);
             addInsulator(event, InsulationItems.WOOL_INSULATION.get(), Insulation.Slot.CURIO, ScarcityConfig.woolInsulationCold, ScarcityConfig.woolInsulationHeat);
+            addInsulator(event, InsulationItems.ORGANIC_FIBER_INSULATION.get(), Insulation.Slot.CURIO, ScarcityConfig.organicFiberInsulationCold, ScarcityConfig.organicFiberInsulationHeat);
         }
 
         addInsulator(event, InsulatingArmor.DESERT_CAP.get(), Insulation.Slot.ARMOR, ScarcityConfig.desertCapCold, ScarcityConfig.desertCapHeat);

@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-14T22:55:49.9928817	Item Models: scarcity
+// 1.20.1	2026-11-28T11:50:55.9041286	Item Models: scarcity
 a3aaa35fa479a3047f382d4ea9c8aabc0fdbe04f assets/scarcity/models/item/acacia_seed.json
 698b80399d79fc610a86ec6577daeefd1836d75c assets/scarcity/models/item/bamboo_seeds.json
 9e3224d60bfb39e43433ffcdea3d959ac7e6787c assets/scarcity/models/item/birch_seed.json
@@ -17,6 +17,7 @@ ab82fd12c2936b0465c04b27d6bc3c7487cb505b assets/scarcity/models/item/leather_ins
 54ac727cbf2358eb8714ae176fe45ea8142cb91c assets/scarcity/models/item/machine_sieve.json
 6334eae3cce736765a94d1bf3490636786e0c40a assets/scarcity/models/item/oak_seed.json
 c96b8eac335ffd8be6484140f632731ad6958d80 assets/scarcity/models/item/onion_seeds.json
+795e9887e1fa023b9d05dbc233b89ecbabd09578 assets/scarcity/models/item/organic_fiber_insulation.json
 c3b1fa10fa3955dd25848c34f3406483c3c9751e assets/scarcity/models/item/potato_seeds.json
 e68c519fa5bb402a4082c967cfbb2dddb5bcdd5a assets/scarcity/models/item/rubberwood_seed.json
 92d3fc368f15606c8615ed9e4a0830416e7d6030 assets/scarcity/models/item/sieve_heavy_augment.json

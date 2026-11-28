@@ -36,14 +36,17 @@ public final class InsulationItems {
     // Only register if Cold Sweat is installed
     public static final RegistryObject<Item> LEATHER_INSULATION;
     public static final RegistryObject<Item> WOOL_INSULATION;
+    public static final RegistryObject<Item> ORGANIC_FIBER_INSULATION;
 
     static {
         if (Mods.COLD_SWEAT) {
             LEATHER_INSULATION = ITEMS.register("leather_insulation", () -> new Item(new Item.Properties().stacksTo(1)));
             WOOL_INSULATION = ITEMS.register("wool_insulation", () -> new Item(new Item.Properties().stacksTo(1)));
+            ORGANIC_FIBER_INSULATION = ITEMS.register("organic_fiber_insulation", () -> new Item(new Item.Properties().stacksTo(1)));
         } else {
             LEATHER_INSULATION = null;
             WOOL_INSULATION = null;
+            ORGANIC_FIBER_INSULATION = null;
         }
     }
 

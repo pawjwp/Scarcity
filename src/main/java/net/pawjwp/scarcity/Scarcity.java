@@ -139,6 +139,7 @@ public class Scarcity
             if (Mods.CURIOS && Mods.COLD_SWEAT) {
                 event.accept(InsulationItems.LEATHER_INSULATION.get());
                 event.accept(InsulationItems.WOOL_INSULATION.get());
+                event.accept(InsulationItems.ORGANIC_FIBER_INSULATION.get());
             }
             if (Mods.COLD_SWEAT) {
                 event.accept(InsulatingArmor.DESERT_CAP.get());

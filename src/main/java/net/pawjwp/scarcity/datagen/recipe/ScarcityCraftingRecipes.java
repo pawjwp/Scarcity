@@ -71,6 +71,15 @@ public class ScarcityCraftingRecipes {
                 .define('S', Tags.Items.STRING)
                 .unlockedBy("has_wool", InventoryChangeTrigger.TriggerInstance.hasItems(Items.WHITE_WOOL)),
                 "curios", "cold_sweat");
+
+        modRecipe(consumer, "organic_fiber_insulation", ShapedRecipeBuilder.shaped(RecipeCategory.MISC, InsulationItems.ORGANIC_FIBER_INSULATION.get())
+                .pattern("OSO")
+                .pattern("OOO")
+                .pattern("OOO")
+                .define('O', Items.DRIED_KELP)
+                .define('S', Tags.Items.STRING)
+                .unlockedBy("has_dried_kelp", InventoryChangeTrigger.TriggerInstance.hasItems(Items.DRIED_KELP)),
+                "curios", "cold_sweat");
     }
 
     private static void recipesInsulatingArmor(Consumer<FinishedRecipe> consumer) {
