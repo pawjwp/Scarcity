@@ -337,6 +337,17 @@ public class ScarcityCraftingRecipes {
                 .addInput(ScarcityItems.INSULATED_HYDRAULIC_FABRIC.get())
                 .setMaxLevel(1), "thermal_regulation", adAstra, spaceSuitModifiers);
 
+        // Adds heat shielding providing Ad Astra fire and lava immunity and Cold Sweat heat protection, using a defense slot
+        tinkersModifier(consumer, ModifierRecipeBuilder.modifier(SpaceSuitModifiers.HEAT_SHIELDING)
+                .setTools(TinkerTags.Items.WORN_ARMOR)
+                .addInput(ModItemTags.OSTRUM_PLATES)
+                .addInput(ModItemTags.OSTRUM_PLATES)
+                .addInput(Tags.Items.INGOTS_NETHERITE)
+                .addInput(ModItemTags.OSTRUM_PLATES)
+                .addInput(ScarcityItems.INSULATED_HYDRAULIC_FABRIC.get())
+                .setSlots(SlotType.DEFENSE, 1)
+                .setMaxLevel(1), "heat_shielding", adAstra, spaceSuitModifiers);
+
         // Adds Cold Sweat heat/cold insulation to armor
         tinkersModifier(consumer, ModifierRecipeBuilder.modifier(TinkersCompat.INSULATED)
                 .setTools(TinkerTags.Items.WORN_ARMOR)

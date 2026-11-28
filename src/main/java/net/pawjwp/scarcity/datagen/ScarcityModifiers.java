@@ -11,7 +11,9 @@ import slimeknights.tconstruct.library.data.tinkering.AbstractModifierProvider;
 import slimeknights.tconstruct.library.modifiers.modules.ConditionalModifierModule;
 import slimeknights.tconstruct.library.modifiers.modules.build.ModifierRequirementsModule;
 import slimeknights.tconstruct.library.modifiers.modules.build.StatBoostModule;
+import slimeknights.tconstruct.library.modifiers.modules.build.VolatileFlagModule;
 import slimeknights.tconstruct.library.modifiers.util.ModifierLevelDisplay;
+import slimeknights.tconstruct.library.tools.IndestructibleItemEntity;
 import slimeknights.tconstruct.library.tools.capability.fluid.ToolTankHelper;
 
 public class ScarcityModifiers extends AbstractModifierProvider {
@@ -43,6 +45,12 @@ public class ScarcityModifiers extends AbstractModifierProvider {
                         ModifierRequirementsModule.builder().requireModifier(SpaceSuitModifiers.SEALED, 1)
                                 .modifierKey(SpaceSuitModifiers.THERMAL_REGULATION).build(),
                         new ModLoadedCondition("cold_sweat"), new ScarcityConfigCondition(ScarcityConfigCondition.INSULATED_MODIFIER)));
+        // Ad Astra fire and lava immunity, Cold Sweat heat protection, and items indestructibility
+        buildModifier(SpaceSuitModifiers.HEAT_SHIELDING, adAstra)
+                .levelDisplay(ModifierLevelDisplay.NO_LEVELS)
+                .addModule(ModifierRequirementsModule.builder().requireModifier(SpaceSuitModifiers.THERMAL_REGULATION, 1)
+                        .modifierKey(SpaceSuitModifiers.HEAT_SHIELDING).build())
+                .addModule(new VolatileFlagModule(IndestructibleItemEntity.INDESTRUCTIBLE_ENTITY));
     }
 
     @Override

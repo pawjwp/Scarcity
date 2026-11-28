@@ -84,6 +84,9 @@ public class ScarcityConfig {
     public static int lifeSupportOxygenInterval = 12; // load the default to avoid dividing by 0 before the config loads
     public static double thermalRegulationCold;
     public static double thermalRegulationHeat;
+    public static double heatShieldingHeat;
+    public static double heatShieldingDampening;
+    public static double heatShieldingBlockImmunity;
     public static boolean enableExDeorumToolOverrides;
     public static boolean enableMachineSieve;
     public static int machineSieveEnergyPerTick;
@@ -220,6 +223,9 @@ public class ScarcityConfig {
         lifeSupportOxygenInterval = COMMON.lifeSupportOxygenInterval.get();
         thermalRegulationCold = COMMON.thermalRegulationCold.get();
         thermalRegulationHeat = COMMON.thermalRegulationHeat.get();
+        heatShieldingHeat = COMMON.heatShieldingHeat.get();
+        heatShieldingDampening = COMMON.heatShieldingDampening.get();
+        heatShieldingBlockImmunity = COMMON.heatShieldingBlockImmunity.get();
         enableExDeorumToolOverrides = COMMON.enableExDeorumToolOverrides.get();
         enableMachineSieve = COMMON.enableMachineSieve.get();
         machineSieveEnergyPerTick = COMMON.machineSieveEnergyPerTick.get();
@@ -339,6 +345,9 @@ public class ScarcityConfig {
         public final ForgeConfigSpec.IntValue lifeSupportOxygenInterval;
         public final ForgeConfigSpec.DoubleValue thermalRegulationCold;
         public final ForgeConfigSpec.DoubleValue thermalRegulationHeat;
+        public final ForgeConfigSpec.DoubleValue heatShieldingHeat;
+        public final ForgeConfigSpec.DoubleValue heatShieldingDampening;
+        public final ForgeConfigSpec.DoubleValue heatShieldingBlockImmunity;
         public final ForgeConfigSpec.BooleanValue enableExDeorumToolOverrides;
         public final ForgeConfigSpec.BooleanValue enableMachineSieve;
         public final ForgeConfigSpec.IntValue machineSieveEnergyPerTick;
@@ -657,6 +666,21 @@ public class ScarcityConfig {
                     .comment("Additional heat insulation from each Tinkers armor piece with the Thermal Regulation modifier while the full suit is sealed.")
                     .comment("Requires Cold Sweat and enable_insulated_modifier.")
                     .defineInRange("thermal_regulation_heat_insulation", 7.5, 0.0, 1000.0);
+
+            heatShieldingHeat = builder
+                    .comment("Additional heat insulation from each Tinkers armor piece with the Heat Shielding modifier while the full suit is sealed.")
+                    .comment("Requires Cold Sweat and enable_insulated_modifier.")
+                    .defineInRange("heat_shielding_heat_insulation", 10.0, 0.0, 1000.0);
+
+            heatShieldingDampening = builder
+                    .comment("Cold Sweat heat dampening from each Tinkers armor piece with the Heat Shielding modifier while the full suit is sealed.")
+                    .comment("Requires Cold Sweat and enable_insulated_modifier.")
+                    .defineInRange("heat_shielding_heat_dampening", 0.125, 0.0, 1.0);
+
+            heatShieldingBlockImmunity = builder
+                    .comment("Portion of Cold Sweat heat from lava and fire blocked by a full set of heat shielding.")
+                    .comment("Requires Cold Sweat and enable_insulated_modifier.")
+                    .defineInRange("heat_shielding_block_immunity", 0.5, 0.0, 1.0);
 
             builder.pop(); // space_suit
 

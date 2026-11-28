@@ -78,6 +78,10 @@
   "modifier.scarcity.thermal_regulation.flavor": "Able to withstand the cold vacuum of space",
   "modifier.scarcity.thermal_regulation.description": "Regulates the temperature of your armor, allowing you to withstand the extreme heat and cold of other planets and deep space.",
   "modifier.scarcity.thermal_regulation.requirements": "The armor must be sealed and insulated first.",
+  "modifier.scarcity.heat_shielding": "Heat Shielding",
+  "modifier.scarcity.heat_shielding.flavor": "Become one with the lava!",
+  "modifier.scarcity.heat_shielding.description": "Plates your armor with heat shielding, allowing you to withstand extreme temperatures and making you immune to fire and lava damage. Requires all pieces of armor to have Heat Shielding for full effects.",
+  "modifier.scarcity.heat_shielding.requirements": "The armor must have Thermal Regulation first.",
 
   "block.scarcity.machine_sieve": "Particulate Sieve",
   "item.scarcity.sieve_heavy_augment": "Heavy Agitator",

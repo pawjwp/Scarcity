@@ -24,6 +24,7 @@ public class ScarcityModifierTags extends AbstractModifierTagProvider {
             TinkersCompat.INSULATED,
             SpaceSuitModifiers.THERMAL_REGULATION
         );
+        tag(TinkerTags.Modifiers.SPECIAL_DEFENSE).add(SpaceSuitModifiers.HEAT_SHIELDING);
     }
 
     @Override

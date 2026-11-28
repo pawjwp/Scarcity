@@ -21,6 +21,7 @@ public final class SpaceSuitModifiers {
     public static final ModifierId SEALED = new ModifierId(Scarcity.MOD_ID, "sealed");
     public static final ModifierId LIFE_SUPPORT = new ModifierId(Scarcity.MOD_ID, "life_support");
     public static final ModifierId THERMAL_REGULATION = new ModifierId(Scarcity.MOD_ID, "thermal_regulation");
+    public static final ModifierId HEAT_SHIELDING = new ModifierId(Scarcity.MOD_ID, "heat_shielding");
 
     public static void register() {
         ModifierModule.LOADER.register(ResourceLocation.fromNamespaceAndPath(Scarcity.MOD_ID, "life_support"), LifeSupportModule.LOADER);
@@ -30,11 +31,16 @@ public final class SpaceSuitModifiers {
     public static boolean countsAsSuitPiece(ItemStack stack, TagKey<Item> tag) {
         if (tag.equals(ModItemTags.SPACE_SUITS)) return hasModifier(stack, SEALED);
         if (tag.equals(ModItemTags.FREEZE_RESISTANT_ARMOR) || tag.equals(ModItemTags.HEAT_RESISTANT_ARMOR)) return hasModifier(stack, THERMAL_REGULATION);
+        if (tag.equals(ModItemTags.NETHERITE_SPACE_SUITS)) return hasModifier(stack, HEAT_SHIELDING);
         return false;
     }
 
     public static boolean hasFullSet(Entity entity) {
         return entity instanceof LivingEntity livingEntity && SpaceSuitItem.hasFullSet(livingEntity);
+    }
+
+    public static boolean hasFullHeatShielding(Entity entity) {
+        return entity instanceof LivingEntity livingEntity && SpaceSuitItem.hasFullNetheriteSet(livingEntity);
     }
 
     public static boolean hasLifeSupport(ItemStack stack) {
@@ -43,6 +49,10 @@ public final class SpaceSuitModifiers {
 
     public static boolean hasThermalRegulation(ItemStack stack) {
         return hasModifier(stack, THERMAL_REGULATION);
+    }
+
+    public static boolean hasHeatShielding(ItemStack stack) {
+        return hasModifier(stack, HEAT_SHIELDING);
     }
 
     private static boolean hasModifier(ItemStack stack, ModifierId modifier) {
