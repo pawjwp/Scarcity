@@ -8,13 +8,19 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.crafting.ConditionalRecipe;
+import net.minecraftforge.common.crafting.conditions.AndCondition;
 import net.minecraftforge.common.crafting.conditions.ICondition;
 import net.minecraftforge.common.crafting.conditions.ModLoadedCondition;
+import net.minecraftforge.common.crafting.conditions.NotCondition;
+import net.minecraftforge.common.crafting.conditions.TagEmptyCondition;
+import net.minecraftforge.common.crafting.conditions.TrueCondition;
 import earth.terrarium.adastra.common.registry.ModItems;
 import earth.terrarium.adastra.common.tags.ModItemTags;
 import net.pawjwp.scarcity.Scarcity;
@@ -32,6 +38,7 @@ import slimeknights.tconstruct.library.recipe.tinkerstation.building.ToolBuildin
 import slimeknights.tconstruct.library.tools.SlotType;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 
+import java.util.Arrays;
 import java.util.function.Consumer;
 
 public class ScarcityCraftingRecipes {
@@ -41,6 +48,67 @@ public class ScarcityCraftingRecipes {
         recipesWaterGear(consumer);
         recipesInsulation(consumer);
         recipesInsulatingArmor(consumer);
+        recipesHeating(consumer);
+    }
+
+    private static void recipesHeating(Consumer<FinishedRecipe> consumer) {
+        TagKey<Item> copperPlates = ItemTags.create(ResourceLocation.parse("forge:plates/copper"));
+        TagKey<Item> leadIngots = ItemTags.create(ResourceLocation.parse("forge:ingots/lead"));
+        TagKey<Item> graphiteIngots = ItemTags.create(ResourceLocation.parse("forge:ingots/graphite"));
+        TagKey<Item> plutoniumIngots = ItemTags.create(ResourceLocation.parse("forge:ingots/plutonium"));
+        TagKey<Item> uraniumIngots = ItemTags.create(ResourceLocation.parse("forge:ingots/uranium"));
+
+        // The heater uses the the plutonium and graphite recipe if available, falling back to lead, copper, and uranium, then falling back to vanilla materials
+        ConditionalRecipe.builder()
+                .addCondition(hasItems(copperPlates, leadIngots, graphiteIngots, plutoniumIngots))
+                .addRecipe(c -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ScarcityItems.HEATER.get())
+                        .pattern("CLC")
+                        .pattern("GRG")
+                        .pattern("LGL")
+                        .define('C', copperPlates)
+                        .define('L', leadIngots)
+                        .define('G', graphiteIngots)
+                        .define('R', plutoniumIngots)
+                        .unlockedBy("has_copper_ingot", InventoryChangeTrigger.TriggerInstance.hasItems(Items.COPPER_INGOT))
+                        .save(c))
+                .addCondition(hasItems(copperPlates, leadIngots, uraniumIngots))
+                .addRecipe(c -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ScarcityItems.HEATER.get())
+                        .pattern("CLC")
+                        .pattern("GRG")
+                        .pattern("LGL")
+                        .define('C', copperPlates)
+                        .define('L', leadIngots)
+                        .define('G', Items.COAL)
+                        .define('R', uraniumIngots)
+                        .unlockedBy("has_copper_ingot", InventoryChangeTrigger.TriggerInstance.hasItems(Items.COPPER_INGOT))
+                        .save(c))
+                .addCondition(TrueCondition.INSTANCE)
+                .addRecipe(c -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ScarcityItems.HEATER.get())
+                        .pattern("CLC")
+                        .pattern("GRG")
+                        .pattern("LGL")
+                        .define('C', Tags.Items.INGOTS_COPPER)
+                        .define('L', Tags.Items.INGOTS_IRON)
+                        .define('G', Items.COAL)
+                        .define('R', Items.ECHO_SHARD)
+                        .unlockedBy("has_copper_ingot", InventoryChangeTrigger.TriggerInstance.hasItems(Items.COPPER_INGOT))
+                        .save(c))
+                .build(consumer, ResourceLocation.fromNamespaceAndPath(Scarcity.MOD_ID, "heater"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ScarcityItems.VENT.get(), 2)
+                .pattern("IBI")
+                .pattern("B B")
+                .pattern("IBI")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('B', Items.IRON_BARS)
+                .unlockedBy("has_iron_bars", InventoryChangeTrigger.TriggerInstance.hasItems(Items.IRON_BARS))
+                .save(consumer);
+    }
+
+    // Pass if all provided item tags have items
+    @SafeVarargs
+    private static ICondition hasItems(TagKey<Item>... tags) {
+        return new AndCondition(Arrays.stream(tags).map(tag -> (ICondition) new NotCondition(new TagEmptyCondition(tag.location()))).toArray(ICondition[]::new));
     }
 
     private static void recipesInsulation(Consumer<FinishedRecipe> consumer) {

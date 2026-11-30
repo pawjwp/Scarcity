@@ -1,0 +1,10 @@
+{
+  "block": {
+    "blocks": ["scarcity:heater"]
+  },
+  "temperature": 240,
+  "range": 8,
+  "max_effect": 150,
+  "max_temp": 95,
+  "units": "f"
+}

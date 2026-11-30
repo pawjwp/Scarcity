@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "heater=false": {
+      "model": "scarcity:block/vent"
+    },
+    "heater=true": {
+      "model": "scarcity:block/vent_heater"
+    }
+  }
+}

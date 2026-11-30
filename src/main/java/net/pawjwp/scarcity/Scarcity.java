@@ -18,6 +18,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.pawjwp.scarcity.attribute.ScarcityAttributes;
+import net.pawjwp.scarcity.block.ScarcityBlocks;
 import net.pawjwp.scarcity.compat.Mods;
 import net.pawjwp.scarcity.compat.adastra.SpaceSuitClient;
 import net.pawjwp.scarcity.compat.adastra.SpaceSuitModifiers;
@@ -65,6 +66,7 @@ public class Scarcity
         modEventBus.addListener(ScarcityAttributes::onEntityAttributeModification);
 
         ScarcityCreativeTabs.register(modEventBus);
+        ScarcityBlocks.register(modEventBus);
         ScarcityItems.register(modEventBus);
         ScarcityRecipeSerializers.register(modEventBus);
 

@@ -1,2 +1,4 @@
-// 1.20.1	2026-11-12T23:44:16.7682888	Loot Tables
+// 1.20.1	2026-11-29T20:19:49.9986562	Loot Tables
+0d98f253e90a4698de5fccd8c35788e3be1a409a data/scarcity/loot_tables/blocks/heater.json
 fac67596e8149394a608f0c5d8b284fca653ecd0 data/scarcity/loot_tables/blocks/machine_sieve.json
+1fc5fb40953292c6841f809e6c41e5ff50f9e203 data/scarcity/loot_tables/blocks/vent.json

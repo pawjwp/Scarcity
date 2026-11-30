@@ -1,4 +1,5 @@
-// 1.20.1	2026-11-28T12:04:57.0841022	Recipes
+// 1.20.1	2026-11-29T20:19:49.9986562	Recipes
+29663516e4cd0a079979b71e2e32419635c14b0d data/scarcity/advancements/recipes/building_blocks/vent.json
 bebb6789aa856418e38a500403e0934b2c8d33cc data/scarcity/advancements/recipes/misc/filtration_pocket.json
 c6248fdba76768225f499729419eae5d4b88f3a6 data/scarcity/advancements/recipes/misc/insulated_hydraulic_fabric.json
 72158bb9a402a62f2420cff6041b60d495275981 data/scarcity/advancements/recipes/misc/water_filter.json
@@ -11,6 +12,7 @@ fd8198036303b4b25546ed20a016d205527f4bba data/scarcity/recipes/desert_pants.json
 2781cd1232c5ce33f6cb0a456ec92dd4741903ad data/scarcity/recipes/desert_shoes.json
 da5c6c6d527b1e6ea7c07805d830eec2763b458e data/scarcity/recipes/desert_tunic.json
 08ec4dc686125d5a3fec84d26cfe9d9dd5c61b7d data/scarcity/recipes/filtration_pocket.json
+e96a5ba2b3d5b2b17288dbaf5b22dda0d5aa64df data/scarcity/recipes/heater.json
 b2d07bbf990d1f0744f8f11d23ef1006e39418ae data/scarcity/recipes/insulated_hydraulic_fabric.json
 caa555b5fa3ef0dab54e7ee955937311586a3207 data/scarcity/recipes/leather_insulation.json
 79a54ffb32bdebd05b9ef98cd0b2b26c461f4e1c data/scarcity/recipes/organic_fiber_insulation.json
@@ -28,6 +30,7 @@ b6ac10ad64c6c933539423a6073d1e93cef2ea16 data/scarcity/recipes/stillsuit.json
 e84c9846367ec48a0b94e8b385d77abea135f66d data/scarcity/recipes/tools/modifiers/sealed.json
 9a0bbf1dd381eb992b6d5dd420ebda0e2dc5ef1d data/scarcity/recipes/tools/modifiers/thermal_regulation.json
 de37b689db9bdd563c07fba29d17b3e24339a69a data/scarcity/recipes/unlimited_camel_pack.json
+5b6b21e80319a6f2a473fee83299e09ded67e5aa data/scarcity/recipes/vent.json
 d415ff3ac90ea53d7b31c65950bb7858a4bc2896 data/scarcity/recipes/water_filter.json
 75840a3a8d5794c7434c10fae229d0a10da2a402 data/scarcity/recipes/water_filtering.json
 d453391531e5c251328bc54877be379f683f0f13 data/scarcity/recipes/wool_insulation.json

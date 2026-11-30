@@ -9,6 +9,8 @@ import net.minecraftforge.client.model.generators.ModelFile;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.pawjwp.scarcity.Scarcity;
+import net.pawjwp.scarcity.block.ScarcityBlocks;
+import net.pawjwp.scarcity.block.VentBlock;
 import net.pawjwp.scarcity.compat.thermal.ThermalCompat;
 
 import static cofh.lib.util.constants.BlockStatePropertiesCoFH.ACTIVE;
@@ -30,6 +32,12 @@ public class ScarcityBlockStates extends BlockStateProvider {
     @Override
     protected void registerStatesAndModels() {
         this.machineBlock(ThermalCompat.MACHINE_SIEVE.get());
+
+        directionalBlock(ScarcityBlocks.HEATER.get(), models().getExistingFile(resourceBlock("heater")), 180);
+        getVariantBuilder(ScarcityBlocks.VENT.get()).forAllStates(state -> ConfiguredModel.builder()
+                // Show heater inside when present
+                .modelFile(models().getExistingFile(resourceBlock(state.getValue(VentBlock.HEATER) ? "vent_heater" : "vent")))
+                .build());
     }
 
     // Uses Thermal's machine base model, using a custom front texture (and a different texture when active)

@@ -1,0 +1,71 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"ambientocclusion": false,
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"particle": "scarcity:block/vent",
+		"vent_side": "scarcity:block/vent",
+		"vent_bottom": "scarcity:block/vent_bottom"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [16, 16, 0.1],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#vent_side", "cullface": "north"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#vent_side"}
+			}
+		},
+		{
+			"from": [0, 0, 15.9],
+			"to": [16, 16, 16],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#vent_side"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#vent_side", "cullface": "south"}
+			}
+		},
+		{
+			"from": [0, 0, 0],
+			"to": [0.1, 16, 16],
+			"faces": {
+				"east": {"uv": [0, 0, 16, 16], "texture": "#vent_side"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#vent_side", "cullface": "west"}
+			}
+		},
+		{
+			"from": [15.9, 0, 0],
+			"to": [16, 16, 16],
+			"faces": {
+				"east": {"uv": [0, 0, 16, 16], "texture": "#vent_side", "cullface": "east"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#vent_side"}
+			}
+		},
+		{
+			"from": [0, 0, 0],
+			"to": [16, 0.1, 16],
+			"faces": {
+				"up": {"uv": [0, 0, 16, 16], "texture": "#vent_bottom"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#vent_bottom", "cullface": "down"}
+			}
+		},
+		{
+			"from": [0, 15.9, 0],
+			"to": [16, 16, 16],
+			"faces": {
+				"up": {"uv": [0, 0, 16, 16], "texture": "#vent_side", "cullface": "up"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#vent_side"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "Vent",
+			"origin": [0, 0, 0],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3, 4, 5]
+		}
+	]
+}

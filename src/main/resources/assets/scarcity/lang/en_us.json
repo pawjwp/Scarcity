@@ -84,6 +84,8 @@
   "modifier.scarcity.heat_shielding.description": "Plates your armor with heat shielding, allowing you to withstand extreme temperatures and making you immune to fire and lava damage. Requires all pieces of armor to have Heat Shielding for full effects.",
   "modifier.scarcity.heat_shielding.requirements": "The armor must have Thermal Regulation first.",
 
+  "block.scarcity.heater": "Radioisotope Heater",
+  "block.scarcity.vent": "Vent",
   "block.scarcity.machine_sieve": "Particulate Sieve",
   "item.scarcity.sieve_heavy_augment": "Heavy Agitator",
   "item.scarcity.sieve_heavy_augment.desc": "Allows the Particulate Sieve to also process compressed blocks, at much higher power cost and lower speed.",

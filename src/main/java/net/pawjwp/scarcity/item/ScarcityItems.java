@@ -1,6 +1,7 @@
 package net.pawjwp.scarcity.item;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -8,6 +9,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.pawjwp.scarcity.Scarcity;
+import net.pawjwp.scarcity.block.ScarcityBlocks;
 
 import java.util.LinkedHashSet;
 import java.util.function.Supplier;
@@ -81,6 +83,11 @@ public class ScarcityItems {
             () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> FILTRATION_POCKET = registerWithTab("filtration_pocket",
             () -> new Item(new Item.Properties()));
+
+    public static final RegistryObject<Item> HEATER = registerWithTab("heater",
+            () -> new BlockItem(ScarcityBlocks.HEATER.get(), new Item.Properties()));
+    public static final RegistryObject<Item> VENT = registerWithTab("vent",
+            () -> new BlockItem(ScarcityBlocks.VENT.get(), new Item.Properties()));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

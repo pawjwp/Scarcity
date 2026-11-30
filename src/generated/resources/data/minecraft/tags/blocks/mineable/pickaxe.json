@@ -3,6 +3,8 @@
     {
       "id": "scarcity:machine_sieve",
       "required": false
-    }
+    },
+    "scarcity:heater",
+    "scarcity:vent"
   ]
 }
