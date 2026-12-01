@@ -28,5 +28,6 @@
       "flag": "tconstruct:indestructible"
     }
   ],
+  "priority": 90,
   "tooltip_display": "always"
 }

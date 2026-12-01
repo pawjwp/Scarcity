@@ -72,5 +72,6 @@
       }
     }
   ],
+  "priority": 92,
   "tooltip_display": "always"
 }
