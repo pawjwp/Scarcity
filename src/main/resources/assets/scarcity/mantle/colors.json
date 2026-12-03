@@ -1,0 +1,10 @@
+{
+  "modifier.scarcity": {
+    "heavy_hammering":    "#8f8f8f",
+    "insulated":          "#dfcfaf",
+    "sealed":             "#8fa7bf",
+    "life_support":       "#7fbfef",
+    "thermal_regulation": "#65a6e7",
+    "heat_shielding":     "#ff9f3f"
+  }
+}
