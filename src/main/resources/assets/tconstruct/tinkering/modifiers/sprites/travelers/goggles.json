@@ -14,7 +14,7 @@
       "model": "scarcity:item/tool/armor/modifiers/helmet/sealed"
     },
     "scarcity:insulated": "scarcity:item/tool/armor/modifiers/helmet/insulated",
-    "scarcity:thermal_regulation": "scarcity:item/tool/armor/modifiers/helmet/thermal_regulation",
+    "scarcity:thermal_regulation": [],
     "scarcity:heat_shielding": "scarcity:item/tool/armor/modifiers/helmet/heat_shielding"
   }
 }

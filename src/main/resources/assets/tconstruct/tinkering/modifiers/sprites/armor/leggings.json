@@ -2,7 +2,7 @@
   "modifiers": {
     "scarcity:sealed": "scarcity:item/tool/armor/modifiers/leggings/sealed",
     "scarcity:insulated": "scarcity:item/tool/armor/modifiers/leggings/insulated",
-    "scarcity:thermal_regulation": "scarcity:item/tool/armor/modifiers/leggings/thermal_regulation",
+    "scarcity:thermal_regulation": [],
     "scarcity:heat_shielding": {
       "type": "tconstruct:material_index",
       "texture": "scarcity:item/tool/armor/modifiers/leggings/heat_shielding",

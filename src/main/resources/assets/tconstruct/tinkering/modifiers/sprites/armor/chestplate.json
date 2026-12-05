@@ -7,7 +7,7 @@
       "index": 0
     },
     "scarcity:insulated": "scarcity:item/tool/armor/modifiers/chestplate/insulated",
-    "scarcity:thermal_regulation": "scarcity:item/tool/armor/modifiers/chestplate/thermal_regulation",
+    "scarcity:thermal_regulation": [],
     "scarcity:heat_shielding": {
       "type": "tconstruct:material_index",
       "texture": "scarcity:item/tool/armor/modifiers/chestplate/heat_shielding",
