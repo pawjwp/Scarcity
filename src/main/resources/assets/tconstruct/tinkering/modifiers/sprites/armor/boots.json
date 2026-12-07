@@ -1,0 +1,12 @@
+{
+  "modifiers": {
+    "scarcity:sealed": "scarcity:item/tool/armor/modifiers/boots/sealed",
+    "scarcity:insulated": "scarcity:item/tool/armor/modifiers/boots/insulated",
+    "scarcity:thermal_regulation": "scarcity:item/tool/armor/modifiers/boots/thermal_regulation",
+    "scarcity:heat_shielding": {
+      "type": "tconstruct:material_index",
+      "texture": "scarcity:item/tool/armor/modifiers/boots/heat_shielding",
+      "index": 0
+    }
+  }
+}

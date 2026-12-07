@@ -1,0 +1,20 @@
+{
+  "modifiers": {
+    "scarcity:sealed": {
+      "type": "tconstruct:conditional",
+      "tool": {
+        "type": "mantle:inverted",
+        "inverted_type": "tconstruct:has_modifier",
+        "modifier": {
+          "type": "tconstruct:single",
+          "modifier": "scarcity:heat_shielding"
+        },
+        "check": "all"
+      },
+      "model": "scarcity:item/tool/armor/modifiers/helmet/sealed"
+    },
+    "scarcity:insulated": "scarcity:item/tool/armor/modifiers/helmet/insulated",
+    "scarcity:thermal_regulation": "scarcity:item/tool/armor/modifiers/helmet/thermal_regulation",
+    "scarcity:heat_shielding": "scarcity:item/tool/armor/modifiers/helmet/heat_shielding"
+  }
+}
