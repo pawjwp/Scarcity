@@ -16,7 +16,7 @@ public class ScarcityPartSpriteProvider extends AbstractPartSpriteProvider {
 
     @Override
     public String getName() {
-        return "Scarcity Modifier Textures";
+        return "Scarcity Part Textures";
     }
 
     @Override
@@ -38,5 +38,9 @@ public class ScarcityPartSpriteProvider extends AbstractPartSpriteProvider {
         // Slime armor overlay overrides
         addSprite("armor/modifiers/slime/chestplate/life_support", RepairStats.RIBCAGE.getId()).disallowAnimated();
         addSprite("armor/modifiers/slime/chestplate/heat_shielding", RepairStats.RIBCAGE.getId()).disallowAnimated();
+
+        // Tools
+        buildTool("crook").addBreakableHead("head").addHandle("handle").addHandle("binding");
+        buildTool("crushing_hammer").addBreakableHead("head").addHandle("handle").addBinding("binding");
     }
 }
