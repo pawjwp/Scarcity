@@ -1,0 +1,13 @@
+{
+  "modifiers": {
+    "tconstruct:diamond": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_diamond_broken",
+    "tconstruct:fiery": {
+      "luminosity": 10,
+      "texture": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_fiery_broken"
+    },
+    "tconstruct:netherite": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_netherite_broken",
+    "tconstruct:severing": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_severing_broken",
+    "tconstruct:sharpness": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_sharpness_broken",
+    "tconstruct:silky": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_silky_broken"
+  }
+}

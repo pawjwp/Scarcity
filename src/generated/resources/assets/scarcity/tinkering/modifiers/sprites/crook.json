@@ -1,0 +1,63 @@
+{
+  "modifiers": {
+    "tconstruct:antiaquatic": "scarcity:item/tool/crook/modifiers/tconstruct_antiaquatic",
+    "tconstruct:bane_of_sssss": "scarcity:item/tool/crook/modifiers/tconstruct_bane_of_sssss",
+    "tconstruct:blasting": "scarcity:item/tool/crook/modifiers/tconstruct_blasting",
+    "tconstruct:bucketing": [
+      {
+        "type": "tconstruct:fluid",
+        "mask": "scarcity:item/tool/crook/modifiers/tconstruct_bucketing_full"
+      },
+      {
+        "texture": "scarcity:item/tool/crook/modifiers/tconstruct_bucketing"
+      }
+    ],
+    "tconstruct:cooling": "scarcity:item/tool/crook/modifiers/tconstruct_cooling",
+    "tconstruct:diamond": "scarcity:item/tool/crook/modifiers/tconstruct_diamond",
+    "tconstruct:emerald": "scarcity:item/tool/crook/modifiers/tconstruct_emerald",
+    "tconstruct:experienced": "scarcity:item/tool/crook/modifiers/tconstruct_experienced",
+    "tconstruct:fiery": {
+      "luminosity": 10,
+      "texture": "scarcity:item/tool/crook/modifiers/tconstruct_fiery"
+    },
+    "tconstruct:glowing": {
+      "luminosity": 15,
+      "texture": "scarcity:item/tool/crook/modifiers/tconstruct_glowing"
+    },
+    "tconstruct:haste": {
+      "luminosity": 7,
+      "texture": "scarcity:item/tool/crook/modifiers/tconstruct_haste"
+    },
+    "tconstruct:hydraulic": "scarcity:item/tool/crook/modifiers/tconstruct_hydraulic",
+    "tconstruct:knockback": "scarcity:item/tool/crook/modifiers/tconstruct_knockback",
+    "tconstruct:lightspeed": {
+      "luminosity": 15,
+      "texture": "scarcity:item/tool/crook/modifiers/tconstruct_lightspeed"
+    },
+    "tconstruct:luck": "scarcity:item/tool/crook/modifiers/tconstruct_luck",
+    "tconstruct:magnetic": "scarcity:item/tool/crook/modifiers/tconstruct_magnetic",
+    "tconstruct:necrotic": "scarcity:item/tool/crook/modifiers/tconstruct_necrotic",
+    "tconstruct:netherite": "scarcity:item/tool/crook/modifiers/tconstruct_netherite",
+    "tconstruct:overforced": "scarcity:item/tool/crook/modifiers/tconstruct_overforced",
+    "tconstruct:reinforced": "scarcity:item/tool/crook/modifiers/tconstruct_reinforced",
+    "tconstruct:severing": "scarcity:item/tool/crook/modifiers/tconstruct_severing",
+    "tconstruct:sharpness": "scarcity:item/tool/crook/modifiers/tconstruct_sharpness",
+    "tconstruct:silky": "scarcity:item/tool/crook/modifiers/tconstruct_silky",
+    "tconstruct:smite": "scarcity:item/tool/crook/modifiers/tconstruct_smite",
+    "tconstruct:soulbound": "scarcity:item/tool/crook/modifiers/tconstruct_soulbound",
+    "tconstruct:tank": [
+      {
+        "type": "tconstruct:tank",
+        "full": "scarcity:item/tool/crook/modifiers/tconstruct_tank_full",
+        "partial": "scarcity:item/tool/crook/modifiers/tconstruct_tank_partial"
+      },
+      {
+        "texture": "scarcity:item/tool/crook/modifiers/tconstruct_tank"
+      }
+    ],
+    "tconstruct:unbreakable": {
+      "luminosity": 2,
+      "texture": "scarcity:item/tool/crook/modifiers/tconstruct_unbreakable"
+    }
+  }
+}
