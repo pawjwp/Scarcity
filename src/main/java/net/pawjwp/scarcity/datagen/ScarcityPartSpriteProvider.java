@@ -2,6 +2,7 @@ package net.pawjwp.scarcity.datagen;
 
 import net.pawjwp.scarcity.Scarcity;
 import slimeknights.tconstruct.library.client.data.material.AbstractPartSpriteProvider;
+import slimeknights.tconstruct.tools.stats.HeadMaterialStats;
 import slimeknights.tconstruct.tools.stats.PlatingMaterialStats;
 import slimeknights.tconstruct.tools.stats.RepairStats;
 
@@ -42,5 +43,6 @@ public class ScarcityPartSpriteProvider extends AbstractPartSpriteProvider {
         // Tools
         buildTool("crook").addBreakableHead("head").addHandle("handle").addHandle("binding");
         buildTool("crushing_hammer").addBreakableHead("head").addHandle("handle").addBinding("binding");
+        addSprite("crushing_hammer/modifiers/scarcity_heavy_hammering", HeadMaterialStats.ID);
     }
 }

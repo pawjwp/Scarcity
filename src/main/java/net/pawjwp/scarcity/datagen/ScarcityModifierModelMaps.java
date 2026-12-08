@@ -5,6 +5,7 @@ import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.RegistryObject;
 import net.pawjwp.scarcity.Scarcity;
 import net.pawjwp.scarcity.compat.tinkers.TinkersCompat;
+import slimeknights.tconstruct.library.client.modifiers.model.MaterialModifierModel;
 import slimeknights.tconstruct.library.data.AbstractModifierModelMapProvider;
 import slimeknights.tconstruct.tools.TinkerModifiers;
 import slimeknights.tconstruct.tools.data.ModifierIds;
@@ -39,6 +40,9 @@ public class ScarcityModifierModelMaps extends AbstractModifierModelMapProvider 
                     .basic("_broken", ModifierIds.diamond, ModifierIds.netherite, TinkerModifiers.severing.getId(), ModifierIds.silky, ModifierIds.sharpness)
                     .luminosity(10, "_broken", ModifierIds.fiery);
         }
+        // Draw heavy hammering modifier underneath other modifiers and recolor to the tool's material color
+        tool(TinkersCompat.CRUSHING_HAMMER.getId()).first(TinkersCompat.HEAVY_HAMMERING,
+                new MaterialModifierModel.Index(toolMaterial("crushing_hammer/modifiers/scarcity_heavy_hammering"), null, 0));
     }
 
     @Override
