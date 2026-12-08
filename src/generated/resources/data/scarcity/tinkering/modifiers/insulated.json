@@ -4,6 +4,5 @@
     "modid": "cold_sweat"
   },
   "level_display": "tconstruct:no_levels",
-  "priority": 94,
-  "tooltip_display": "always"
+  "priority": 94
 }

@@ -39,6 +39,5 @@
       "type": "scarcity:life_support"
     }
   ],
-  "priority": 91,
-  "tooltip_display": "always"
+  "priority": 91
 }

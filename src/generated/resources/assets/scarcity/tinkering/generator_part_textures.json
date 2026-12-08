@@ -1,0 +1,89 @@
+{
+  "parts": [
+    {
+      "allow_animated": false,
+      "path": "scarcity:tinker_armor/life_support_armor",
+      "stat_type": [
+        "tconstruct:armor_plating",
+        "tconstruct:slimesuit_overlay"
+      ]
+    },
+    {
+      "allow_animated": false,
+      "path": "scarcity:tinker_armor/heat_shielding_armor",
+      "stat_type": [
+        "tconstruct:armor_plating",
+        "tconstruct:slimesuit_overlay"
+      ]
+    },
+    {
+      "allow_animated": false,
+      "path": "scarcity:tinker_armor/heat_shielding_leggings",
+      "stat_type": [
+        "tconstruct:armor_plating",
+        "tconstruct:shell"
+      ]
+    },
+    {
+      "allow_animated": false,
+      "path": "scarcity:tinker_armor/heat_shielding_glow_armor",
+      "stat_type": [
+        "tconstruct:armor_plating",
+        "tconstruct:slimesuit_overlay"
+      ]
+    },
+    {
+      "allow_animated": false,
+      "path": "scarcity:tinker_armor/heat_shielding_glow_leggings",
+      "stat_type": [
+        "tconstruct:armor_plating",
+        "tconstruct:shell"
+      ]
+    },
+    {
+      "allow_animated": false,
+      "path": "scarcity:item/worn/life_support/chestplate",
+      "stat_type": [
+        "tconstruct:armor_plating",
+        "tconstruct:slimesuit_overlay"
+      ]
+    },
+    {
+      "allow_animated": false,
+      "path": "scarcity:item/tool/armor/modifiers/chestplate/life_support",
+      "stat_type": "tconstruct:plating_chestplate"
+    },
+    {
+      "allow_animated": false,
+      "path": "scarcity:item/tool/armor/modifiers/chestplate/heat_shielding",
+      "stat_type": "tconstruct:plating_chestplate"
+    },
+    {
+      "allow_animated": false,
+      "path": "scarcity:item/tool/armor/modifiers/leggings/heat_shielding",
+      "stat_type": [
+        "tconstruct:plating_leggings",
+        "tconstruct:shell"
+      ]
+    },
+    {
+      "allow_animated": false,
+      "path": "scarcity:item/tool/armor/modifiers/boots/heat_shielding",
+      "stat_type": [
+        "tconstruct:plating_boots",
+        "tconstruct:laces"
+      ]
+    },
+    {
+      "allow_animated": false,
+      "path": "scarcity:item/tool/armor/modifiers/slime/chestplate/life_support",
+      "stat_type": "tconstruct:ribcage"
+    },
+    {
+      "allow_animated": false,
+      "path": "scarcity:item/tool/armor/modifiers/slime/chestplate/heat_shielding",
+      "stat_type": "tconstruct:ribcage"
+    }
+  ],
+  "replace": false
+}
