@@ -1,0 +1,16 @@
+{
+  "modifiers": {
+    "scarcity:sealed": "scarcity:item/tool/armor/modifiers/slime/chestplate/sealed",
+    "scarcity:life_support": {
+      "type": "tconstruct:material_index",
+      "texture": "scarcity:item/tool/armor/modifiers/slime/chestplate/life_support",
+      "index": 0
+    },
+    "scarcity:insulated": "scarcity:item/tool/armor/modifiers/slime/chestplate/insulated",
+    "scarcity:heat_shielding": {
+      "type": "tconstruct:material_index",
+      "texture": "scarcity:item/tool/armor/modifiers/slime/chestplate/heat_shielding",
+      "index": 0
+    }
+  }
+}
