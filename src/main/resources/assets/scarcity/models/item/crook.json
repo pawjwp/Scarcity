@@ -6,7 +6,7 @@
     "handle":  "scarcity:item/tool/crook/handle",
     "binding": "scarcity:item/tool/crook/binding"
   },
-  "modifier_roots": [ "scarcity:item/tool/crook/modifiers/" ],
+  "modifier_maps": ["scarcity:crook"],
   "parts": [
     { "name": "head",    "index": 0 },
     { "name": "handle",  "index": 1 },

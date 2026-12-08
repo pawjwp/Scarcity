@@ -39,6 +39,7 @@ public class DataGenerators {
         generator.addProvider(event.includeServer(), new ScarcityModifiers(packOutput));
         generator.addProvider(event.includeServer(), new ScarcityModifierTags(packOutput, existingFileHelper));
         generator.addProvider(event.includeClient(), new ScarcityToolItemModels(packOutput, existingFileHelper));
+        generator.addProvider(event.includeClient(), new ScarcityModifierModelMaps(packOutput));
         // Each material's recolored texture
         ScarcityPartSpriteProvider partSprites = new ScarcityPartSpriteProvider();
         generator.addProvider(event.includeClient(), new GeneratorPartTextureJsonGenerator(packOutput, Scarcity.MOD_ID, partSprites));
