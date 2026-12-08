@@ -386,6 +386,14 @@ public class ScarcityCraftingRecipes {
         ICondition adAstra = new ModLoadedCondition("ad_astra");
         ICondition spaceSuitModifiers = new ScarcityConfigCondition(ScarcityConfigCondition.SPACE_SUIT_MODIFIERS);
 
+        // Adds Cold Sweat heat/cold insulation to armor
+        tinkersModifier(consumer, ModifierRecipeBuilder.modifier(TinkersCompat.INSULATED)
+                .setTools(TinkerTags.Items.WORN_ARMOR)
+                .addInput(ItemTags.WOOL)
+                .addInput(ScarcityItems.INSULATED_HYDRAULIC_FABRIC.get())
+                .addInput(ItemTags.WOOL)
+                .setMaxLevel(1), "insulated", new ModLoadedCondition("cold_sweat"), new ScarcityConfigCondition(ScarcityConfigCondition.INSULATED_MODIFIER));
+
         // Seals an armor piece, four sealed pieces allow space suit modifiers to work
         tinkersModifier(consumer, ModifierRecipeBuilder.modifier(SpaceSuitModifiers.SEALED)
                 .setTools(TinkerTags.Items.WORN_ARMOR)
@@ -424,14 +432,6 @@ public class ScarcityCraftingRecipes {
                 .addInput(ScarcityItems.INSULATED_HYDRAULIC_FABRIC.get())
                 .setSlots(SlotType.DEFENSE, 1)
                 .setMaxLevel(1), "heat_shielding", adAstra, spaceSuitModifiers);
-
-        // Adds Cold Sweat heat/cold insulation to armor
-        tinkersModifier(consumer, ModifierRecipeBuilder.modifier(TinkersCompat.INSULATED)
-                .setTools(TinkerTags.Items.WORN_ARMOR)
-                .addInput(ItemTags.WOOL)
-                .addInput(ScarcityItems.INSULATED_HYDRAULIC_FABRIC.get())
-                .addInput(ItemTags.WOOL)
-                .setMaxLevel(1), "insulated", new ModLoadedCondition("cold_sweat"), new ScarcityConfigCondition(ScarcityConfigCondition.INSULATED_MODIFIER));
     }
 
     // A modifier recipe that only loads when Tinkers' is present and all the listed conditions pass

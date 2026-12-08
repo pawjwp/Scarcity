@@ -1,8 +1,8 @@
 {
   "values": [
+    "scarcity:insulated",
     "scarcity:sealed",
     "scarcity:life_support",
-    "scarcity:insulated",
     "scarcity:thermal_regulation"
   ]
 }

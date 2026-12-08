@@ -34,8 +34,8 @@ public final class ModifierArmorLayers {
     private static final List<Layer> LAYERS = List.of(
             new Layer("insulated", true, false, 15),
             new Layer("sealed", true, false, 15),
-            new Layer("thermal_regulation", false, false, 7),
             new Layer("life_support", false, true, 7),
+            new Layer("thermal_regulation", false, false, 7),
             new Layer("heat_shielding", false, true, 7)
     );
 

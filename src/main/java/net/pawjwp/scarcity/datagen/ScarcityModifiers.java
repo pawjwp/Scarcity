@@ -28,14 +28,14 @@ public class ScarcityModifiers extends AbstractModifierProvider {
 
         // Space suit modifiers, functionality is handled in SpaceSuitModifiers
         ModLoadedCondition adAstra = new ModLoadedCondition("ad_astra");
+        // Cold Sweat mod insulation modifier
+        buildModifier(TinkersCompat.INSULATED, new ModLoadedCondition("cold_sweat")).levelDisplay(ModifierLevelDisplay.NO_LEVELS).priority(94);
         buildModifier(SpaceSuitModifiers.SEALED, adAstra).levelDisplay(ModifierLevelDisplay.NO_LEVELS).priority(93);
         // Modifer that adds a tank to a chestplate with sealed and allows breathing from it
         buildModifier(SpaceSuitModifiers.LIFE_SUPPORT, adAstra)
                 .levelDisplay(ModifierLevelDisplay.NO_LEVELS).priority(91)
                 .addModule(ModifierRequirementsModule.builder().requireModifier(SpaceSuitModifiers.SEALED, 1).modifierKey(SpaceSuitModifiers.LIFE_SUPPORT).build())
                 .addModules(StatBoostModule.add(ToolTankHelper.CAPACITY_STAT).flat(FluidType.BUCKET_VOLUME), ToolTankHelper.TANK_HANDLER, LifeSupportModule.INSTANCE);
-        // Cold Sweat mod insulation modifier
-        buildModifier(TinkersCompat.INSULATED, new ModLoadedCondition("cold_sweat")).levelDisplay(ModifierLevelDisplay.NO_LEVELS).priority(94);
         // Ad Astra heat and cold damage protection and Cold Sweat insulation
         buildModifier(SpaceSuitModifiers.THERMAL_REGULATION, adAstra)
                 .levelDisplay(ModifierLevelDisplay.NO_LEVELS).priority(92)

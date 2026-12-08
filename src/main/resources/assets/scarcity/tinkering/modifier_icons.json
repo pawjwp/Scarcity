@@ -1,8 +1,8 @@
 {
   "scarcity:heavy_hammering":    "scarcity:gui/modifiers/harvest/heavy_hammering",
+  "scarcity:insulated":          "scarcity:gui/modifiers/armor/insulated",
   "scarcity:sealed":             "scarcity:gui/modifiers/armor/sealed",
   "scarcity:life_support":       "scarcity:gui/modifiers/armor/life_support",
-  "scarcity:insulated":          "scarcity:gui/modifiers/armor/insulated",
   "scarcity:thermal_regulation": "scarcity:gui/modifiers/armor/thermal_regulation",
   "scarcity:heat_shielding":     "scarcity:gui/modifiers/armor/heat_shielding"
 }
