@@ -83,6 +83,38 @@
       "allow_animated": false,
       "path": "scarcity:item/tool/armor/modifiers/slime/chestplate/heat_shielding",
       "stat_type": "tconstruct:ribcage"
+    },
+    {
+      "path": "scarcity:item/tool/crook/head",
+      "stat_type": "tconstruct:head"
+    },
+    {
+      "path": "scarcity:item/tool/crook/head_broken",
+      "stat_type": "tconstruct:head"
+    },
+    {
+      "path": "scarcity:item/tool/crook/handle",
+      "stat_type": "tconstruct:handle"
+    },
+    {
+      "path": "scarcity:item/tool/crook/binding",
+      "stat_type": "tconstruct:handle"
+    },
+    {
+      "path": "scarcity:item/tool/crushing_hammer/head",
+      "stat_type": "tconstruct:head"
+    },
+    {
+      "path": "scarcity:item/tool/crushing_hammer/head_broken",
+      "stat_type": "tconstruct:head"
+    },
+    {
+      "path": "scarcity:item/tool/crushing_hammer/handle",
+      "stat_type": "tconstruct:handle"
+    },
+    {
+      "path": "scarcity:item/tool/crushing_hammer/binding",
+      "stat_type": "tconstruct:binding"
     }
   ],
   "replace": false
