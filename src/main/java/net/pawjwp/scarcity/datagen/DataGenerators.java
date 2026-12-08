@@ -8,6 +8,9 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import slimeknights.tconstruct.library.client.data.material.GeneratorPartTextureJsonGenerator;
+import slimeknights.tconstruct.library.client.data.material.MaterialPartTextureGenerator;
+import slimeknights.tconstruct.tools.data.sprite.TinkerMaterialSpriteProvider;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -35,5 +38,9 @@ public class DataGenerators {
         generator.addProvider(event.includeServer(), new ScarcityStationLayouts(packOutput));
         generator.addProvider(event.includeServer(), new ScarcityModifiers(packOutput));
         generator.addProvider(event.includeServer(), new ScarcityModifierTags(packOutput, existingFileHelper));
+        // Each material's recolored texture
+        ScarcityPartSpriteProvider partSprites = new ScarcityPartSpriteProvider();
+        generator.addProvider(event.includeClient(), new GeneratorPartTextureJsonGenerator(packOutput, Scarcity.MOD_ID, partSprites));
+        generator.addProvider(event.includeClient(), new MaterialPartTextureGenerator(packOutput, existingFileHelper, partSprites, new TinkerMaterialSpriteProvider()));
     }
 }

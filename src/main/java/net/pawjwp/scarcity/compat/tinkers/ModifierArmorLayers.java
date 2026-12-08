@@ -12,11 +12,8 @@ import slimeknights.tconstruct.library.client.armor.texture.FixedArmorTextureSup
 import slimeknights.tconstruct.library.client.armor.texture.MaterialArmorTextureSupplier;
 import slimeknights.tconstruct.library.client.armor.texture.TintedArmorTexture;
 import slimeknights.tconstruct.library.client.armor.texture.TrimArmorTextureSupplier;
-import slimeknights.tconstruct.library.client.materials.MaterialRenderInfo;
-import slimeknights.tconstruct.library.client.materials.MaterialRenderInfoLoader;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
-import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -72,25 +69,26 @@ public final class ModifierArmorLayers {
     // A modifier glow texture, drawn at the layer's set brightness with its tint
     private static ArmorTextureSupplier glow(String name, Layer layer) {
         ResourceLocation prefix = ResourceLocation.fromNamespaceAndPath(Scarcity.MOD_ID, name + "_glow_");
-        return layer.tinted() ? new TintedGlow(prefix, layer.glow()) : new FixedArmorTextureSupplier(prefix, "", -1, layer.glow(), null);
+        return layer.tinted() ? new MaterialGlow(prefix, layer.glow()) : new FixedArmorTextureSupplier(prefix, "", -1, layer.glow(), null);
     }
 
     // A material-tinted glow texture
-    private record TintedGlow(ResourceLocation prefix, int luminosity) implements ArmorTextureSupplier {
-        @Override
-        public ArmorTexture getArmorTexture(ItemStack stack, TextureType type, RegistryAccess access) {
-            ResourceLocation name = prefix.withSuffix(type == TextureType.LEGGINGS ? "leggings" : "armor");
-            if (type == TextureType.WINGS || !TEXTURE_VALIDATOR.test(name)) {
-                return ArmorTexture.EMPTY;
-            }
-            int color = MaterialRenderInfoLoader.INSTANCE.getRenderInfo(ToolStack.from(stack).getMaterial(0).getVariant())
-                    .map(MaterialRenderInfo::vertexColor).orElse(-1);
-            return new TintedArmorTexture(ArmorTextureSupplier.getTexturePath(name), color, luminosity);
+    private static final class MaterialGlow extends MaterialArmorTextureSupplier.Material {
+        private final int luminosity;
+
+        private MaterialGlow(ResourceLocation prefix, int luminosity) {
+            super(prefix, 0);
+            this.luminosity = luminosity;
         }
 
         @Override
-        public RecordLoadable<? extends ArmorTextureSupplier> getLoader() {
-            throw new UnsupportedOperationException("Scarcity's modifier armor layers can't be written to JSON");
+        public ArmorTexture getArmorTexture(ItemStack stack, TextureType type, RegistryAccess access) {
+            ArmorTexture texture = super.getArmorTexture(stack, type, access);
+            if (texture instanceof TintedArmorTexture tinted) {
+                // Set glow to the max of the layer and material brightness
+                tinted.luminosity(Math.max(luminosity, tinted.luminosity()));
+            }
+            return texture;
         }
     }
 
