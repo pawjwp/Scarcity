@@ -135,11 +135,12 @@ repositories {
     //     dir 'libs'
     // }
     maven {
-        // CraftTweaker and JEI
+        // CraftTweaker and JEI, with the config library newer JEI versions depend on
         name = "BlameJared"
         url = "https://maven.blamejared.com/"
         content {
             includeGroup "mezz.jei"
+            includeGroup "net.mezzdev.config"
         }
     }
     maven {
@@ -148,6 +149,7 @@ repositories {
         url = "https://modmaven.dev/"
         content {
             includeGroup "mezz.jei"
+            includeGroup "net.mezzdev.config"
         }
     }
     exclusiveContent {
