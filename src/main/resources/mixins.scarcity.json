@@ -58,6 +58,7 @@
   ],
   "client": [
     "compat.ArmorModelManagerMixin",
+    "compat.CompoundModifierModelMixin",
     "compat.TitleScreenMixin"
   ],
   "server": [],
