@@ -42,7 +42,7 @@ public class ScarcityPartSpriteProvider extends AbstractPartSpriteProvider {
 
         // Tools
         buildTool("crook").addBreakableHead("head").addHandle("handle").addHandle("binding");
-        buildTool("crushing_hammer").addBreakableHead("head").addHandle("handle").addBinding("binding");
-        addSprite("crushing_hammer/modifiers/scarcity_heavy_hammering", HeadMaterialStats.ID);
+        buildTool("crushing_hammer").addBreakableHead("head").addHandle("handle").addBinding("binding")
+                .addBreakablePart("modifiers/scarcity_heavy_hammering", HeadMaterialStats.ID);
     }
 }
