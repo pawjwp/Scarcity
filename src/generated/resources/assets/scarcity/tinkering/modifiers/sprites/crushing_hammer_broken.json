@@ -1,13 +1,154 @@
 {
+  "constant": {
+    "_heavy_hammering": {
+      "type": "tconstruct:crafted",
+      "model": {
+        "type": "tconstruct:material_index",
+        "index": 0,
+        "texture": "scarcity:item/tool/crushing_hammer/modifiers/scarcity_heavy_hammering_broken"
+      },
+      "modifier": "scarcity:heavy_hammering"
+    }
+  },
   "modifiers": {
-    "tconstruct:diamond": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_diamond_broken",
+    "tconstruct:diamond": [
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_diamond_heavy_broken",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      },
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_diamond_broken",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "level": 0,
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      }
+    ],
     "tconstruct:fiery": {
       "luminosity": 10,
       "texture": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_fiery_broken"
     },
-    "tconstruct:netherite": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_netherite_broken",
-    "tconstruct:severing": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_severing_broken",
-    "tconstruct:sharpness": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_sharpness_broken",
-    "tconstruct:silky": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_silky_broken"
+    "tconstruct:netherite": [
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_netherite_heavy_broken",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      },
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_netherite_broken",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "level": 0,
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      }
+    ],
+    "tconstruct:severing": [
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_severing_heavy_broken",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      },
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_severing_broken",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "level": 0,
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      }
+    ],
+    "tconstruct:sharpness": [
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_sharpness_heavy_broken",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      },
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_sharpness_broken",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "level": 0,
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      }
+    ],
+    "tconstruct:silky": [
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_silky_heavy_broken",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      },
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_silky_broken",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "level": 0,
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      }
+    ]
   }
 }

@@ -85,10 +85,6 @@
       "stat_type": "tconstruct:ribcage"
     },
     {
-      "path": "scarcity:item/tool/crushing_hammer/modifiers/scarcity_heavy_hammering",
-      "stat_type": "tconstruct:head"
-    },
-    {
       "path": "scarcity:item/tool/crook/head",
       "stat_type": "tconstruct:head"
     },
@@ -119,6 +115,14 @@
     {
       "path": "scarcity:item/tool/crushing_hammer/binding",
       "stat_type": "tconstruct:binding"
+    },
+    {
+      "path": "scarcity:item/tool/crushing_hammer/modifiers/scarcity_heavy_hammering",
+      "stat_type": "tconstruct:head"
+    },
+    {
+      "path": "scarcity:item/tool/crushing_hammer/modifiers/scarcity_heavy_hammering_broken",
+      "stat_type": "tconstruct:head"
     }
   ],
   "replace": false

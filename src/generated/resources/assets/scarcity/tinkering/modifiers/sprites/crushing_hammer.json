@@ -24,7 +24,33 @@
       }
     ],
     "tconstruct:cooling": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_cooling",
-    "tconstruct:diamond": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_diamond",
+    "tconstruct:diamond": [
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_diamond_heavy",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      },
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_diamond",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "level": 0,
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      }
+    ],
     "tconstruct:emerald": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_emerald",
     "tconstruct:experienced": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_experienced",
     "tconstruct:fiery": {
@@ -48,12 +74,168 @@
     "tconstruct:luck": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_luck",
     "tconstruct:magnetic": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_magnetic",
     "tconstruct:necrotic": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_necrotic",
-    "tconstruct:netherite": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_netherite",
-    "tconstruct:overforced": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_overforced",
-    "tconstruct:reinforced": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_reinforced",
-    "tconstruct:severing": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_severing",
-    "tconstruct:sharpness": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_sharpness",
-    "tconstruct:silky": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_silky",
+    "tconstruct:netherite": [
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_netherite_heavy",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      },
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_netherite",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "level": 0,
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      }
+    ],
+    "tconstruct:overforced": [
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_overforced_heavy",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      },
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_overforced",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "level": 0,
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      }
+    ],
+    "tconstruct:reinforced": [
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_reinforced_heavy",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      },
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_reinforced",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "level": 0,
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      }
+    ],
+    "tconstruct:severing": [
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_severing_heavy",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      },
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_severing",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "level": 0,
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      }
+    ],
+    "tconstruct:sharpness": [
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_sharpness_heavy",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      },
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_sharpness",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "level": 0,
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      }
+    ],
+    "tconstruct:silky": [
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_silky_heavy",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      },
+      {
+        "type": "tconstruct:conditional",
+        "model": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_silky",
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "level": 0,
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      }
+    ],
     "tconstruct:smite": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_smite",
     "tconstruct:soulbound": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_soulbound",
     "tconstruct:tank": [
@@ -66,9 +248,38 @@
         "texture": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_tank"
       }
     ],
-    "tconstruct:unbreakable": {
-      "luminosity": 2,
-      "texture": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_unbreakable"
-    }
+    "tconstruct:unbreakable": [
+      {
+        "type": "tconstruct:conditional",
+        "model": {
+          "luminosity": 2,
+          "texture": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_unbreakable_heavy"
+        },
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      },
+      {
+        "type": "tconstruct:conditional",
+        "model": {
+          "luminosity": 2,
+          "texture": "scarcity:item/tool/crushing_hammer/modifiers/tconstruct_unbreakable"
+        },
+        "tool": {
+          "type": "tconstruct:has_modifier",
+          "check": "upgrades",
+          "level": 0,
+          "modifier": {
+            "type": "tconstruct:single",
+            "modifier": "scarcity:heavy_hammering"
+          }
+        }
+      }
+    ]
   }
 }
