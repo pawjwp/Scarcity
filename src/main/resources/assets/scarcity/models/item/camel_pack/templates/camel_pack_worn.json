@@ -60,7 +60,7 @@
 		},
 		{
 			"name": "Back",
-			"from": [6, 4, 8.5],
+			"from": [6, 4, 8.4],
 			"to": [10, 11, 9],
 			"faces": {
 				"north": {"uv": [9, 11, 16, 15], "rotation": 90, "texture": "#1"},
