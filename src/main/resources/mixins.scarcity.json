@@ -5,6 +5,7 @@
   "refmap": "mixins.scarcity.refmap.json",
   "mixins": [
     "BlockItemMixin",
+    "BlockMixin",
     "BottleItemMixin",
     "BucketPickupHandlerWrapperMixin",
     "DispenserBlockMixin",

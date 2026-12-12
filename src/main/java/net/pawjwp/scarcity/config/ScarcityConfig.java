@@ -33,6 +33,7 @@ public class ScarcityConfig {
     public static float exhaustionMultiplier = 1.0F;
     public static float passiveExhaustionPerTick;
     public static float negativeExhaustionThreshold;
+    public static float exhaustionBlockBroken = 0.005F;
 
     // exhaustion – jump
     public static float exhaustionJumpSprinting;
@@ -174,6 +175,7 @@ public class ScarcityConfig {
         exhaustionMultiplier = COMMON.exhaustionMultiplier.get().floatValue();
         passiveExhaustionPerTick = COMMON.passiveExhaustionPerTick.get().floatValue();
         negativeExhaustionThreshold = COMMON.negativeExhaustionThreshold.get().floatValue();
+        exhaustionBlockBroken = COMMON.blockBroken.get().floatValue();
 
         // exhaustion – jump
         exhaustionJumpSprinting = COMMON.jumpSprinting.get().floatValue();
@@ -306,6 +308,7 @@ public class ScarcityConfig {
         public final ForgeConfigSpec.DoubleValue exhaustionMultiplier;
         public final ForgeConfigSpec.DoubleValue passiveExhaustionPerTick;
         public final ForgeConfigSpec.DoubleValue negativeExhaustionThreshold;
+        public final ForgeConfigSpec.DoubleValue blockBroken;
 
         // exhaustion – jump
         public final ForgeConfigSpec.DoubleValue jumpSprinting;
@@ -538,6 +541,10 @@ public class ScarcityConfig {
                     .comment("Threshold for which exhaustion can be negative. If set to a value above -40, the exhaustion floor becomes that value.")
                     .comment("Useful if something has unintentionally caused negative exhaustion and you want it set to reasonable values")
                     .defineInRange("negative_exhaustion_threshold", -40.0, -40.0, 0.0);
+
+            blockBroken = builder
+                    .comment("Exhaustion added when breaking a block.")
+                    .defineInRange("block_broken", 0.005, 0.0, 40.0);
 
             builder.pop(); // exhaustion
             builder.pop(); // food
